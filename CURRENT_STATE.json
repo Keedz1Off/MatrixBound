@@ -5,7 +5,7 @@
   "reviewed_date": "2026-12-04",
   "status_type": "Reviewed documentation snapshot; inspect live Actions for a new run",
   "source_catalog": "PROJECTS.json",
-  "case_count": 7,
+  "case_count": 6,
   "runtime_in_this_repo": {
     "path": "examples/burger",
     "kind": "Fictional runtime example",
@@ -19,7 +19,6 @@
     "learn-with-genai-resource-lifecycle-case-study": "Saved evidence + regression checksum",
     "langgraph-pipeline-case-study": "Saved-evidence checks; local runtime lab also shipped",
     "fastapi-appsec-mutation-benchmark": "Saved benchmark consistency checks",
-    "ai-agent-security-lab": "Runtime of a synthetic policy model",
     "voxel-bench-sr01-case-study": "Recorded source/evidence references"
   },
   "infrastructure": {

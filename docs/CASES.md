@@ -11,7 +11,6 @@ The labels distinguish original findings, known-bug reproductions, synthetic int
 | [Learn with GenAI](https://github.com/Keedz1Off/learn-with-genai-resource-lifecycle-case-study/blob/main/GUIDE.md) | Application lifecycle bug; local fix verified | Saved evidence + regression checksum |
 | [LangGraph integration host](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/main/GUIDE.md) | Three consistency failures in a synthetic application | Saved-evidence checks; local runtime lab also shipped |
 | [FastAPI mutation benchmark](https://github.com/Keedz1Off/fastapi-appsec-mutation-benchmark/blob/main/GUIDE.md) | Five deliberately seeded educational faults | Saved benchmark consistency checks |
-| [AI Agent Security Lab](https://github.com/Keedz1Off/ai-agent-security-lab/blob/main/GUIDE.md) | Educational policy implementation | Runtime of a synthetic policy model |
 | [Voxel Bench SR-01](https://github.com/Keedz1Off/voxel-bench-sr01-case-study/blob/main/GUIDE.md) | Publicly acknowledged finding; fixed upstream | Recorded source/evidence references |
 
 ## FastMCP / MCP Python SDK
@@ -63,16 +62,6 @@ The labels distinguish original findings, known-bug reproductions, synthetic int
 **Что запускает CI:** Сверяет сохранённые finding mappings, результаты сравнения и обычные HTTP controls.
 
 [Читать кейс](https://github.com/Keedz1Off/fastapi-appsec-mutation-benchmark/blob/main/GUIDE.md) · [Короткие строки](https://github.com/Keedz1Off/fastapi-appsec-mutation-benchmark/blob/main/MATRICES.md) · [Доказательства](https://github.com/Keedz1Off/fastapi-appsec-mutation-benchmark/blob/main/evidence/comparison.json)
-
-## AI Agent Security Lab
-
-**Учебная реализация правил агента.** Исполняемые проверки разрешённых инструментов, доступа к документам, лимита попыток и HTML-кодирования. Это учебные контроли, а не заявление о новых уязвимостях.
-
-Десять unit-тестов и 2 000 seeded proposals не являются benchmark устойчивости реальной модели ко всем prompt injection / jailbreak. Карточки десяти рисков не означают десять полностью протестированных классов.
-
-**Что запускает CI:** Запускает lab.py через десять unit-тестов, включая 2 000 синтетических предложений с фиксированным seed.
-
-[Читать кейс](https://github.com/Keedz1Off/ai-agent-security-lab/blob/main/GUIDE.md) · [Короткие строки](https://github.com/Keedz1Off/ai-agent-security-lab/blob/main/MATRICES.md) · [Доказательства](https://github.com/Keedz1Off/ai-agent-security-lab/blob/main/tests/test_lab.py)
 
 ## Voxel Bench SR-01
 

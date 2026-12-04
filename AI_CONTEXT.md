@@ -20,7 +20,7 @@ AI helps with source analysis and scenario proposals. An oracle evaluates actual
 ## Current implementation
 
 - This repository has an executable fictional burger example with 12 unit tests. It uses no LLM/API key. The committed snapshot identifies the resolver's source hash; CI writes fresh observations and the run's source commit as artifacts.
-- The catalog links 7 public case studies. Their CI modes differ. Most verify retained historical evidence; the policy lab runs its synthetic implementation. The LangGraph integration also includes separate local runtime suites.
+- The catalog links 6 public case studies. Most verify retained historical evidence. The LangGraph integration also includes separate local runtime suites.
 - The private FastAPI reference has a documented change-review gate and runtime scenarios. Its prior documented counts are not new execution results from this repository.
 - Infrastructure / DevSecOps remains a separately marked learning plan. No completed Terraform/Kubernetes agent platform is claimed.
 - Programming Practice is a new scaffold for Stefan's own implementation exercises.
@@ -33,7 +33,6 @@ AI helps with source analysis and scenario proposals. An oracle evaluates actual
 - Learn with GenAI: an application resource-lifecycle defect with a checked local patch, not a LangGraph library vulnerability.
 - LangGraph integration: three consistency failures in a synthetic host, not three upstream library vulnerabilities.
 - FastAPI benchmark: five deliberately seeded faults; static identification is not exploit-level HTTP validation.
-- AI Agent Security Lab: synthetic policy tests, not a real-model jailbreak benchmark.
 - Voxel Bench SR-01: publicly acknowledged Web3 finding with an upstream fix; current deployment was not revalidated here.
 
 ## Reading the graphics and files

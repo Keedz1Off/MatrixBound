@@ -110,27 +110,6 @@
       "evidence": "https://github.com/Keedz1Off/fastapi-appsec-mutation-benchmark/blob/main/evidence/comparison.json"
     },
     {
-      "repo": "ai-agent-security-lab",
-      "name": "AI Agent Security Lab",
-      "classification": "Educational policy implementation",
-      "classification_ru": "Учебная реализация правил агента",
-      "finding_ru": "Исполняемые проверки разрешённых инструментов, доступа к документам, лимита попыток и HTML-кодирования. Это учебные контроли, а не заявление о новых уязвимостях.",
-      "finding": "A synthetic policy lab exercises tool permissions, document scope, output encoding and action limits.",
-      "limits_ru": "Десять unit-тестов и 2 000 seeded proposals не являются benchmark устойчивости реальной модели ко всем prompt injection / jailbreak. Карточки десяти рисков не означают десять полностью протестированных классов.",
-      "ci": "Runtime of a synthetic policy model",
-      "ci_ru": "Запускает lab.py через десять unit-тестов, включая 2 000 синтетических предложений с фиксированным seed.",
-      "first": "test_selected_record_is_allowed",
-      "url": "https://github.com/Keedz1Off/ai-agent-security-lab",
-      "visibility": "public",
-      "reviewed_repository_revision": "5920d83b427ec206b0971b7fc227a5b233fac71a",
-      "reviewed_date": "2026-12-04",
-      "matrix_index": null,
-      "indexed_rows": null,
-      "guide": "https://github.com/Keedz1Off/ai-agent-security-lab/blob/main/GUIDE.md",
-      "readable_matrices": "https://github.com/Keedz1Off/ai-agent-security-lab/blob/main/MATRICES.md",
-      "evidence": "https://github.com/Keedz1Off/ai-agent-security-lab/blob/main/tests/test_lab.py"
-    },
-    {
       "repo": "voxel-bench-sr01-case-study",
       "name": "Voxel Bench SR-01",
       "classification": "Publicly acknowledged finding; fixed upstream",
