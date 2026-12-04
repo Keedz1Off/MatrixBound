@@ -1,0 +1,33 @@
+name: MatrixBound teaching example and docs
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Execute the ingredient invariant tests
+        run: python -m unittest discover -s tests -v
+      - name: Check documentation and generated context
+        run: python scripts/check_docs.py
+      - name: Write fresh example observations
+        run: |
+          python examples/burger/run_demo.py --output results/burger.json
+          git rev-parse HEAD > results/source-commit.txt
+      - name: Save this example's observations
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: burger-example-observations
+          path: results/
+          if-no-files-found: warn

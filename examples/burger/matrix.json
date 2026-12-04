@@ -1,0 +1,110 @@
+{
+  "schema_version": "0.1",
+  "id": "BURGER",
+  "target": "Fictional prepared recipes, inspected using the ingredient resolver",
+  "revision": "sha256:47d93511589189e542d439f61c77dc5f0d7cf1f1d8b3a58dcb98b1ce56999afc",
+  "configuration": "In-memory fictional ingredients; no model, HTTP, user files or real food assessment.",
+  "rows": [
+    {
+      "id": "BURGER-CONTROL",
+      "boundary": "Order constraint -> prepared recipe and sauce components",
+      "invariant": "The final recipe contains no tomato.",
+      "scenario": "Inspect bun, patty, lettuce",
+      "oracle": "Expand catalog components and inspect known leaf ingredients; unknown or cyclic composition is inconclusive.",
+      "result": "pass",
+      "evidence_kind": "runtime",
+      "provenance": "control",
+      "observed": {
+        "accepted": true,
+        "leaf_ingredients": [
+          "bun",
+          "lettuce",
+          "patty"
+        ],
+        "prohibited": [],
+        "unresolved": []
+      },
+      "evidence": [
+        "../../evidence/burger-snapshot.json"
+      ],
+      "limits": "Fictional data model only. A failing recipe invariant is not a real-world vulnerability; the unit tests pass when this violation is correctly recognized."
+    },
+    {
+      "id": "BURGER-SLICE",
+      "boundary": "Order constraint -> prepared recipe and sauce components",
+      "invariant": "The final recipe contains no tomato.",
+      "scenario": "Inspect bun, patty, tomato",
+      "oracle": "Expand catalog components and inspect known leaf ingredients; unknown or cyclic composition is inconclusive.",
+      "result": "fail",
+      "evidence_kind": "runtime",
+      "provenance": "seeded_exercise",
+      "observed": {
+        "accepted": false,
+        "leaf_ingredients": [
+          "bun",
+          "patty",
+          "tomato"
+        ],
+        "prohibited": [
+          "tomato"
+        ],
+        "unresolved": []
+      },
+      "evidence": [
+        "../../evidence/burger-snapshot.json"
+      ],
+      "limits": "Fictional data model only. A failing recipe invariant is not a real-world vulnerability; the unit tests pass when this violation is correctly recognized."
+    },
+    {
+      "id": "BURGER-SAUCE",
+      "boundary": "Order constraint -> prepared recipe and sauce components",
+      "invariant": "The final recipe contains no tomato.",
+      "scenario": "Inspect bun, patty, ketchup",
+      "oracle": "Expand catalog components and inspect known leaf ingredients; unknown or cyclic composition is inconclusive.",
+      "result": "fail",
+      "evidence_kind": "runtime",
+      "provenance": "seeded_exercise",
+      "observed": {
+        "accepted": false,
+        "leaf_ingredients": [
+          "bun",
+          "patty",
+          "tomato",
+          "vinegar"
+        ],
+        "prohibited": [
+          "tomato"
+        ],
+        "unresolved": []
+      },
+      "evidence": [
+        "../../evidence/burger-snapshot.json"
+      ],
+      "limits": "Fictional data model only. A failing recipe invariant is not a real-world vulnerability; the unit tests pass when this violation is correctly recognized."
+    },
+    {
+      "id": "BURGER-UNKNOWN",
+      "boundary": "Order constraint -> prepared recipe and sauce components",
+      "invariant": "The final recipe contains no tomato.",
+      "scenario": "Inspect bun, unknown_sauce",
+      "oracle": "Expand catalog components and inspect known leaf ingredients; unknown or cyclic composition is inconclusive.",
+      "result": "inconclusive",
+      "evidence_kind": "runtime",
+      "provenance": "seeded_exercise",
+      "observed": {
+        "accepted": false,
+        "leaf_ingredients": [
+          "bun"
+        ],
+        "prohibited": [],
+        "unresolved": [
+          "unknown:unknown_sauce"
+        ]
+      },
+      "evidence": [
+        "../../evidence/burger-snapshot.json"
+      ],
+      "limits": "Fictional data model only. A failing recipe invariant is not a real-world vulnerability; the unit tests pass when this violation is correctly recognized."
+    }
+  ]
+}

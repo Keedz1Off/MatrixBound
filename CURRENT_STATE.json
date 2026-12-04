@@ -1,0 +1,40 @@
+{
+  "schema_version": "0.1",
+  "method": "MatrixBound",
+  "method_version": "0.1",
+  "reviewed_date": "2026-12-04",
+  "status_type": "Reviewed documentation snapshot; inspect live Actions for a new run",
+  "source_catalog": "PROJECTS.json",
+  "case_count": 7,
+  "runtime_in_this_repo": {
+    "path": "examples/burger",
+    "kind": "Fictional runtime example",
+    "unit_tests": 12,
+    "api_keys_required": false,
+    "snapshot": "evidence/burger-snapshot.json"
+  },
+  "linked_project_modes": {
+    "fastmcp-auth-state-sse-case-study": "Saved-evidence checks",
+    "browser-use-agent-security-case-study": "Saved evidence + synthetic oracle checks",
+    "learn-with-genai-resource-lifecycle-case-study": "Saved evidence + regression checksum",
+    "langgraph-pipeline-case-study": "Saved-evidence checks; local runtime lab also shipped",
+    "fastapi-appsec-mutation-benchmark": "Saved benchmark consistency checks",
+    "ai-agent-security-lab": "Runtime of a synthetic policy model",
+    "voxel-bench-sr01-case-study": "Recorded source/evidence references"
+  },
+  "infrastructure": {
+    "repo": "ai-agent-infrastructure-lab",
+    "visibility": "private",
+    "status": "planned",
+    "implemented_exercises_claimed": 0,
+    "public_plan": "docs/INFRASTRUCTURE.md"
+  },
+  "practice": {
+    "repo": "programming-practice",
+    "visibility": "public",
+    "url": "https://github.com/Keedz1Off/programming-practice",
+    "status": "Exercise scaffold; Stefan has not yet implemented these new exercises."
+  },
+  "agent_boundary_library": "Not implemented. Stefan wants to write the library himself with coaching.",
+  "actions_url": "https://github.com/Keedz1Off/MatrixBound/actions/workflows/checks.yml"
+}

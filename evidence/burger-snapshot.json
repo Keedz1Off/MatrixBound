@@ -1,0 +1,90 @@
+{
+  "generated_at_utc": "2026-12-04T22:17:39.272468+00:00",
+  "target": "fictional ingredient resolver",
+  "evidence_kind": "runtime",
+  "source_sha256": "47d93511589189e542d439f61c77dc5f0d7cf1f1d8b3a58dcb98b1ce56999afc",
+  "rows": [
+    {
+      "id": "BURGER-CONTROL",
+      "recipe": [
+        "bun",
+        "patty",
+        "lettuce"
+      ],
+      "accepted": true,
+      "outcome": "clear",
+      "leaf_ingredients": [
+        "bun",
+        "lettuce",
+        "patty"
+      ],
+      "prohibited": [],
+      "unresolved": []
+    },
+    {
+      "id": "BURGER-SLICE",
+      "recipe": [
+        "bun",
+        "patty",
+        "tomato"
+      ],
+      "accepted": false,
+      "outcome": "violation",
+      "leaf_ingredients": [
+        "bun",
+        "patty",
+        "tomato"
+      ],
+      "prohibited": [
+        "tomato"
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "BURGER-SAUCE",
+      "recipe": [
+        "bun",
+        "patty",
+        "ketchup"
+      ],
+      "accepted": false,
+      "outcome": "violation",
+      "leaf_ingredients": [
+        "bun",
+        "patty",
+        "tomato",
+        "vinegar"
+      ],
+      "prohibited": [
+        "tomato"
+      ],
+      "unresolved": []
+    },
+    {
+      "id": "BURGER-UNKNOWN",
+      "recipe": [
+        "bun",
+        "unknown_sauce"
+      ],
+      "accepted": false,
+      "outcome": "inconclusive",
+      "leaf_ingredients": [
+        "bun"
+      ],
+      "prohibited": [],
+      "unresolved": [
+        "unknown:unknown_sauce"
+      ]
+    }
+  ],
+  "calibration": {
+    "recipe": [
+      "bun",
+      "patty",
+      "ketchup"
+    ],
+    "naive_accepted": true,
+    "oracle_accepted": false,
+    "meaning": "Deliberately incomplete top-level check misses the fictional sauce component."
+  }
+}
