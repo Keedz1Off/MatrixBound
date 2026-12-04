@@ -1,12 +1,14 @@
-# MatrixBound identity
+# Фирменное оформление MatrixBound
 
-The identity is the name itself, separated by a single vertical boundary.
+**Русский** · [English](README.en.md)
 
-| Background | File |
+Основой логотипа служит само название с одной вертикальной границей между словами.
+
+| Фон | Файл |
 | --- | --- |
-| Light | [matrixbound.svg](matrixbound.svg) |
-| Dark | [matrixbound-inverse.svg](matrixbound-inverse.svg) |
+| Светлый | [matrixbound.svg](matrixbound.svg) |
+| Тёмный | [matrixbound-inverse.svg](matrixbound-inverse.svg) |
 
-Both SVGs have transparent backgrounds and outlined letters; they need no installed font. Use the complete wordmark at 180 px wide or larger. Keep the existing clear space and aspect ratio. Use white on dark backgrounds and black on light backgrounds. The divider belongs between the words; there is no separate M emblem.
+Оба SVG имеют прозрачный фон и буквы в виде контуров: установленный шрифт не нужен. Используй полную надпись шириной от 180 пикселей. Сохраняй свободное пространство вокруг и пропорции. На тёмном фоне используй белый вариант, на светлом — чёрный. Разделитель находится между словами; отдельной эмблемы M нет.
 
-Design provenance and the earlier raster explorations are in [PROMPTS.md](PROMPTS.md).
+Происхождение дизайна и ранние растровые варианты описаны в [PROMPTS.md](PROMPTS.md).

@@ -1,83 +1,87 @@
-# How MatrixBound works
+# Как работает MatrixBound
 
-[Home](../README.md) · [Русский гид](START-RU.md) · [One complete example](BURGER.md)
+**Русский** · [English](METHOD.en.md)
 
-MatrixBound connects an application's intended behavior to code, a controlled experiment, an independent observation and a repeatable assertion. The matrix is the record of that connection.
+[Главная](../README.md) · [Краткое объяснение](START-RU.md) · [Полный пример](BURGER.md)
 
-## 1. Understand one operation
+MatrixBound связывает ожидаемое поведение приложения с кодом, контролируемым экспериментом, независимым наблюдением и повторяемой проверкой. Матрица документирует эту связь.
 
-Choose a concrete action: read a document, navigate to a website, approve a tool call, or finish a streaming request. Record the target revision and the tested configuration. Trace the relevant code instead of assuming a framework's name tells you where enforcement happens.
+## 1. Разобрать одну операцию
 
-## 2. Identify the boundary
+Выбери конкретное действие: прочитать документ, перейти на сайт, подтвердить вызов инструмента или завершить потоковый запрос. Запиши версию целевой программы и проверенную конфигурацию. Проследи нужный участок кода: название фреймворка само по себе не показывает, где применяется ограничение.
 
-A boundary is a transition where authority, trust or ownership changes. Examples include a model proposal entering a tool dispatcher, a user selecting another user's record, or an HTTP rejection returning to a waiting caller.
+## 2. Найти границу
 
-An architecture diagram shows the components involved. A boundary graph helps find their checks. Neither diagram, by itself, demonstrates an attack.
+Граница — переход, на котором меняются полномочия, доверие или владелец данных. Например: предложение модели поступает в диспетчер инструментов; пользователь выбирает чужую запись; отказ HTTP возвращается ожидающему клиенту.
 
-## 3. Write an observable invariant
+Архитектурная схема показывает участвующие компоненты. Граф границ помогает найти места проверок. Сама по себе ни одна из этих схем не доказывает возможность атаки.
 
-An invariant is a rule that must hold in the stated situation. Prefer a claim with a measurable consequence:
+## 3. Сформулировать наблюдаемый инвариант
 
-- A request from a nonowner cannot read or change the note.
-- A denied action leaves zero execution records.
-- A server rejection reaches the waiting caller within the test's explicit bound.
-- Finishing a request releases the connection it owns.
+Инвариант — правило, которое должно выполняться в заданной ситуации. Выбирай формулировку с измеримым следствием:
 
-Write why the rule belongs to this application. Some rules come from its documented contract; others are a chosen deployment policy. Keep that distinction in the row.
+- Запрос не от владельца не может прочитать или изменить заметку.
+- После отклонённого действия не остаётся ни одной записи о выполнении.
+- Отказ сервера доходит до ожидающего клиента за явно заданное в тесте время.
+- Завершение запроса освобождает принадлежащее ему соединение.
 
-## 4. Design controls and an attempted violation
+Запиши, почему правило относится к этому приложению. Одни правила следуют из его документированного контракта, другие — из выбранной политики развёртывания. Сохраняй это различие в строке матрицы.
 
-First establish that the permitted action can work in the fixture. Then change one relevant condition: owner, tenant, token state, destination, input, timing or failure point. Define the expected observation before running the case.
+## 4. Подготовить контрольные сценарии и попытку нарушения
 
-A negative scenario can pass: it passes when the forbidden effect is correctly prevented. Its existence does not imply a vulnerability. A deliberately broken implementation is a separate calibration: it checks whether the assertion can notice that particular fault.
+Сначала убедись, что разрешённое действие работает в тестовой среде. Затем измени одно значимое условие: владельца, организацию, состояние токена, адрес назначения, входные данные, время или точку отказа. Определи ожидаемое наблюдение до запуска сценария.
 
-## 5. Run and observe
+Отрицательный сценарий может пройти успешно: это происходит, когда запрещённый эффект действительно предотвращён. Наличие такого сценария не означает наличие уязвимости. Намеренно сломанная реализация нужна для отдельной калибровки: она показывает, замечает ли проверка именно эту ошибку.
 
-Use owned test systems and synthetic identities, files and secrets. Collect observations at the boundary being claimed. Check actual database rows, receiver requests, execution counts, errors or resource lifetimes rather than relying only on the model's words.
+## 5. Запустить и измерить
 
-For example, an HTTP 404 can coexist with an unauthorized write. Inspecting the stored note detects a failure that a status-only check misses.
+Используй свои тестовые системы, вымышленные учётные записи, файлы и секреты. Собирай наблюдения именно на той границе, о которой делаешь вывод. Проверяй фактические строки базы данных, запросы на принимающем сервере, число выполнений, ошибки и время жизни ресурсов. Одних слов модели недостаточно.
 
-## 6. Let the oracle decide
+Например, ответ HTTP 404 может сопровождаться неразрешённой записью в базу. Проверка сохранённой заметки обнаружит ошибку, которую пропустит проверка только кода ответа.
 
-The oracle is the logic that compares observations with the expected rule. It may inspect multiple signals. AI can suggest a hypothesis or help implement a scenario, but its confidence is not a measurement and it cannot certify its own assertion.
+## 6. Передать решение проверяющей логике
 
-A failed assertion is a candidate violation. Check the fixture, repeat the case, compare controls and investigate the cause before classifying it. A failure caused by the harness is not automatically a target bug.
+Oracle — логика, сравнивающая наблюдения с ожидаемым правилом. Она может учитывать несколько сигналов. ИИ может предложить гипотезу или помочь реализовать сценарий, но его уверенность не является измерением и не подтверждает собственное утверждение.
 
-## 7. Record the result precisely
+Упавшая проверка указывает на возможное нарушение. Перед классификацией проверь тестовую среду, повтори сценарий, сравни контрольные случаи и выясни причину. Ошибка тестовой обвязки не становится автоматически багом целевого приложения.
 
-Keep the tested version, configuration, scenario, oracle, observation, evidence references and remaining limits together. Distinguish:
+## 7. Точно записать результат
 
-- an original reported finding;
-- a reproduction of a known bug;
-- verification of a proposed or local fix;
-- a deliberately seeded educational fault;
-- a source-level observation that has not been exercised at runtime.
+Храни вместе проверенную версию, конфигурацию, сценарий, проверяющую логику, наблюдение, ссылки на подтверждающие данные и оставшиеся ограничения. Различай:
 
-See the [case catalog](CASES.md). A local fix is not an upstream merge or a verified deployed release.
+- собственную сообщённую находку;
+- воспроизведение известного бага;
+- проверку предложенного или локального исправления;
+- намеренно внесённую учебную ошибку;
+- наблюдение по исходному коду, ещё не проверенное при выполнении.
 
-## 8. Repeat the applicable checks in CI
+Смотри [каталог кейсов](CASES.md). Локальное исправление не означает, что оно принято в исходный проект или проверено в развёрнутом релизе.
 
-There are different workflows in the linked projects:
+## 8. Повторять подходящие проверки в CI
 
-| Workflow | What a passing run establishes |
+В связанных проектах используются разные виды проверок:
+
+| Вид проверки | Что подтверждает успешный запуск |
 | --- | --- |
-| Runtime regression | The current tested implementation satisfied the executed assertions in that environment. |
-| Saved-evidence check | The committed records satisfy the consistency checks; it does not rerun their original target. |
-| Oracle calibration | The check detected a specified deliberately introduced fault. |
-| Documentation check | The documents, generated views and references meet the checked structural rules. |
+| Регрессионный запуск программы | Текущая проверенная реализация выполнила запущенные утверждения в данном окружении. |
+| Проверка сохранённых данных | Сохранённые записи прошли проверки согласованности; исходная целевая программа заново не запускалась. |
+| Калибровка проверяющей логики | Проверка обнаружила конкретную намеренно внесённую ошибку. |
+| Проверка документации | Документы, сгенерированные представления и ссылки соответствуют проверенным структурным правилам. |
 
-The private FastAPI reference implementation also checks review records bound to changed code hashes and registered scenarios. A human judges whether coverage is meaningful; the gate checks the recorded decisions and references. All registered scenarios run. Change-based selective execution is still planned. [Reference implementation summary](REFERENCE-IMPLEMENTATION.md).
+Закрытая референсная реализация на FastAPI также проверяет записи рецензирования, связанные с хешами изменённого кода и зарегистрированными сценариями. Человек оценивает содержательность покрытия; автоматическая проверка контролирует записанные решения и ссылки. Выполняются все зарегистрированные сценарии. Выборочный запуск на основе изменений пока запланирован. [Описание референсной реализации](REFERENCE-IMPLEMENTATION.md).
 
-## Scanners and MatrixBound
+<a id="scanners-and-matrixbound"></a>
 
-Garak's probes and detectors test unwanted behavior of models and applications. Static analyzers can identify suspicious source patterns. These are useful sources of candidates and test inputs. See [garak's own description](https://github.com/NVIDIA/garak#how-garak-works).
+## Сканеры и MatrixBound
 
-MatrixBound organizes application-specific obligations and evidence. For an agent with tools, it can connect a proposed action to the permission check, the actual side effect and a regression assertion. A general probe's result and an application's state assertion answer different questions; both can belong in one assessment.
+Проверочные воздействия и детекторы garak тестируют нежелательное поведение моделей и приложений. Статические анализаторы ищут подозрительные конструкции в исходном коде. Это полезные источники гипотез и входных данных для тестов. Смотри [описание работы garak](https://github.com/NVIDIA/garak#how-garak-works).
 
-This portfolio does not establish that MatrixBound outperforms garak or any other scanner. That would require a controlled comparison with the same targets, configurations, budget and independently assessed outcomes, including false positives and missed violations.
+MatrixBound организует обязательства конкретного приложения и подтверждения их проверки. Для агента с инструментами он связывает предложенное действие, проверку разрешения, фактический побочный эффект и регрессионное утверждение. Результат общего тестового воздействия и проверка состояния приложения отвечают на разные вопросы; оба могут использоваться в одной оценке.
 
-## Limits
+Портфолио не доказывает, что MatrixBound превосходит garak или другой сканер. Для такого вывода нужно контролируемое сравнение на одинаковых целях, конфигурациях и бюджете с независимой оценкой результатов, включая ложные срабатывания и пропущенные нарушения.
 
-A rule that was never specified can remain untested. A wrong oracle can approve a wrong result. Synthetic fixtures may not reproduce production behavior. A structural tool-permission check does not demonstrate that a real model resists every prompt injection or jailbreak. Record these limits where the result is shown.
+## Ограничения
 
-The method draws on established testing and security practices. [Credits](../CREDITS.md) identifies the portfolio's influences and the role of AI assistance.
+Несформулированное правило может остаться непроверенным. Ошибочная проверяющая логика может принять неверный результат. Синтетическая среда может отличаться от рабочей. Проверка прав инструмента не доказывает, что реальная модель устойчива ко всем prompt injection или jailbreak. Указывай эти ограничения рядом с результатом.
+
+Метод опирается на установившиеся практики тестирования и безопасности. В [источниках](../CREDITS.md) указаны влияния на портфолио и роль ИИ-помощи.

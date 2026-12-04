@@ -1,23 +1,25 @@
-# MatrixBound format 0.1
+# Формат MatrixBound 0.1
 
-[Home](../README.md) · [JSON schema](matrix.schema.json) · [Example matrix](../examples/burger/matrix.json)
+**Русский** · [English](README.en.md)
 
-This is the project's own documentation and evidence format. Existing portfolio matrices retain their original schemas and pinned evidence. Readable views adapt their fields without rewriting historical records.
+[Главная](../README.md) · [Схема JSON](matrix.schema.json) · [Пример матрицы](../examples/burger/matrix.json)
 
-A new-format matrix records the target and tested revision, its trust boundary, the invariant and the reason for it. Each row describes a scenario, an oracle, an observed result or explicit absence of one, evidence references, and limits.
+Это собственный формат документации и подтверждающих материалов проекта. Существующие матрицы портфолио сохраняют исходные схемы и привязанные к версиям данные. Краткие представления адаптируют их поля, не переписывая исторические записи.
 
-## Result and provenance are separate
+Матрица нового формата фиксирует целевую программу и проверенную версию, границу доверия, инвариант и его основание. Каждая строка описывает сценарий, проверяющую логику, наблюдаемый результат или явно указанное отсутствие результата, ссылки на данные и ограничения.
 
-| Field | Values | Meaning |
+## Результат и происхождение — разные сведения
+
+| Поле | Значения | Смысл |
 | --- | --- | --- |
-| result | pass, fail, inconclusive, not_run | Whether the observations satisfied the stated rule. |
-| evidence_kind | runtime, saved_evidence, source_review, plan | How the row is supported. |
-| provenance | original_finding, known_bug_reproduction, fix_verification, seeded_exercise, control, planned | What kind of work the row represents. |
+| `result` | `pass`, `fail`, `inconclusive`, `not_run` | Выполнилось ли правило по наблюдениям: успех, нарушение, недостаточно данных или сценарий не запускался. |
+| `evidence_kind` | `runtime`, `saved_evidence`, `source_review`, `plan` | Основание записи: выполнение, сохранённые данные, анализ исходного кода или план. |
+| `provenance` | `original_finding`, `known_bug_reproduction`, `fix_verification`, `seeded_exercise`, `control`, `planned` | Вид работы: собственная находка, воспроизведение известного бага, проверка исправления, учебная ошибка, контрольный сценарий или план. |
 
-A negative scenario can have `result: pass` when the forbidden effect is prevented. A known-bug reproduction can demonstrate a failing invariant without becoming an original vulnerability discovery. A planned scenario has `result: not_run`.
+Отрицательный сценарий может получить `result: pass`, когда запрещённый эффект предотвращён. Воспроизведение известного бага может показать нарушение инварианта, не становясь собственной новой находкой. У запланированного сценария стоит `result: not_run`.
 
-## Updating the record
+## Как обновлять запись
 
-Changes to application behavior require review of the affected rules, scenarios and oracle. Bind measurements to the revision actually tested. Do not copy a previous runtime result into a new revision merely because the documentation renders successfully.
+Изменение поведения приложения требует пересмотра затронутых правил, сценариев и проверяющей логики. Привязывай измерения к версии, которая действительно проверялась. Успешная генерация документации не даёт оснований переносить старый результат выполнения на новую версию.
 
-The schema describes structure. It cannot prove the evidence is genuine, the oracle is correct, the scenario is complete, or a result is exploitable. The project checker also verifies unique row IDs and internal documentation consistency.
+Схема описывает структуру. Она не доказывает подлинность данных, правильность проверяющей логики, полноту сценария или возможность эксплуатации результата. Проверяющий скрипт проекта также контролирует уникальность идентификаторов строк и внутреннюю согласованность документации.

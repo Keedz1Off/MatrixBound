@@ -1,48 +1,50 @@
-# AI context: MatrixBound
+# Контекст для ИИ: MatrixBound
 
-Reviewed snapshot: **2026-12-04**. This file is a handoff, not a live status feed.
+**Русский** · [English](AI_CONTEXT.en.md)
 
-## Read these first
+Проверенный снимок состояния: **2026-12-04**. Файл передаёт контекст работы и не является лентой актуальных статусов.
 
-1. `README.md`: navigation and one-paragraph method.
-2. `PROJECTS.json`: canonical project classifications, source revisions and CI modes.
-3. `docs/START-RU.md` and `docs/METHOD.md`: the pipeline.
-4. `docs/READING-GUIDE.md`: graph legends, matrices, SSE and evidence.
-5. `docs/CASES.md`: actual observations and limits.
-6. `CURRENT_STATE.json`: machine-readable state of this reviewed snapshot.
+## Что прочитать сначала
 
-## Purpose
+1. `README.md`: навигация и краткое описание метода.
+2. `PROJECTS.json`: основной каталог с классификацией проектов, версиями исходников и режимами CI.
+3. `docs/START-RU.md` и `docs/METHOD.md`: объяснение пайплайна.
+4. `docs/READING-GUIDE.md`: легенды графов, матрицы, SSE и подтверждающие данные.
+5. `docs/CASES.md`: фактические наблюдения и ограничения выводов.
+6. `CURRENT_STATE.json`: снимок проверенного состояния в формате для программ.
 
-MatrixBound is Stefan Somin / Keedz1Off's documented workflow: inspect relevant code, map a boundary, state an invariant, design controls and negative scenarios, run the scoped experiment, compare independent observations, preserve evidence and repeat applicable checks in CI. It uses established testing ideas; influences are in `CREDITS.md`.
+## Назначение
 
-AI helps with source analysis and scenario proposals. An oracle evaluates actual observations. Do not equate an LLM's claim of safety with a measured absence of side effects.
+MatrixBound — задокументированный рабочий процесс Стефана Сомина / Keedz1Off: разобрать нужный код, найти границу, сформулировать инвариант, подготовить разрешённые и отрицательные сценарии, запустить ограниченный эксперимент, сравнить независимые наблюдения, сохранить подтверждающие данные и повторять подходящие проверки в CI. Метод использует установившиеся подходы к тестированию; источники указаны в `CREDITS.md`.
 
-## Current implementation
+ИИ помогает анализировать исходники и предлагать сценарии. Проверяющая логика — oracle — оценивает фактические наблюдения. Утверждение модели о безопасности не равнозначно измеренному отсутствию побочных эффектов.
 
-- This repository has an executable fictional burger example with 12 unit tests. It uses no LLM/API key. The committed snapshot identifies the resolver's source hash; CI writes fresh observations and the run's source commit as artifacts.
-- The catalog links 6 public case studies. Most verify retained historical evidence. The LangGraph integration also includes separate local runtime suites.
-- The private FastAPI reference has a documented change-review gate and runtime scenarios. Its prior documented counts are not new execution results from this repository.
-- Infrastructure / DevSecOps remains a separately marked learning plan. No completed Terraform/Kubernetes agent platform is claimed.
-- Programming Practice is a new scaffold for Stefan's own implementation exercises.
-- The proposed `agent_boundary` library was stopped before implementation. Stefan wants to write it himself with explanations and small exercises. Do not silently implement it as a side task.
+## Что реализовано сейчас
 
-## Evidence distinctions
+- В этом репозитории есть исполняемый вымышленный пример с бургером и 12 модульными тестами. Модель и ключ API не нужны. Сохранённый снимок содержит хеш исходника, раскрывающего состав; CI сохраняет свежие наблюдения и коммит проверенного кода в артефактах.
+- Каталог ссылается на 6 публичных кейсов. Большинство проверяет сохранённые исторические данные. В интеграционном примере LangGraph дополнительно есть отдельные наборы локальных проверок с запуском кода.
+- У закрытого референсного примера на FastAPI документированы проверка рецензирования изменений и сценарии с запуском приложения. Ранее указанные числа не являются результатами нового запуска из этого репозитория.
+- Инфраструктура и DevSecOps остаются отдельно обозначенным учебным планом. Завершённая платформа агентов на Terraform или Kubernetes не заявляется.
+- Programming Practice — новая структура для упражнений, которые Стефан реализует самостоятельно.
+- Работа над предложенной библиотекой `agent_boundary` остановлена до реализации. Стефан хочет написать её сам с объяснениями и небольшими упражнениями. Не реализуй её незаметно как побочную задачу.
 
-- FastMCP: known client/dependency error-handling bug reproduced and a proposed fix checked. No authorization bypass demonstrated.
-- Browser Use: a directly tested navigation-policy mismatch; no proven malicious-page-to-real-model SSRF chain.
-- Learn with GenAI: an application resource-lifecycle defect with a checked local patch, not a LangGraph library vulnerability.
-- LangGraph integration: three consistency failures in a synthetic host, not three upstream library vulnerabilities.
-- FastAPI benchmark: five deliberately seeded faults; static identification is not exploit-level HTTP validation.
-- Voxel Bench SR-01: publicly acknowledged Web3 finding with an upstream fix; current deployment was not revalidated here.
+## Как различать результаты
 
-## Reading the graphics and files
+- FastMCP: воспроизведён известный баг обработки ошибок клиента или зависимости, проверено предложенное исправление. Обход авторизации не показан.
+- Browser Use: напрямую проверено несоответствие политики навигации. Цепочка от вредоносной страницы через реальную модель к SSRF не доказана.
+- Learn with GenAI: дефект жизненного цикла ресурсов приложения с проверенным локальным исправлением. Это не установленная уязвимость библиотеки LangGraph.
+- Интеграционный пример LangGraph: три нарушения согласованности в синтетическом приложении-обвязке, а не три уязвимости исходной библиотеки.
+- Набор проверок FastAPI: пять намеренно внесённых ошибок. Статическое определение причин не заменяет проверку эксплуатации через HTTP.
+- Voxel Bench SR-01: публично признанная находка в Web3 с исправлением в исходном проекте. Текущее рабочее развёртывание здесь заново не проверялось.
 
-The existing portfolio graphs use group colors and index membership links. The referenced Sera5imSec Browser Use graph uses green normal controls and pink negative scenarios. Neither palette is a pass/fail report.
+## Как читать графику и файлы
 
-`boundaries.json` indexes rows. A specific matrix describes obligations/scenarios. `SSE` means Server-Sent Events; FastMCP's `SSE.json` documents error-delivery/deadline/recovery checks. Evidence is the supporting measurement or source record. A CI log describes what that particular configured workflow executed.
+В существующих графах портфолио цвета обозначают группы, а связи — принадлежность оглавлению. В упоминаемом графе Browser Use от Sera5imSec зелёные ветки обозначают нормальные контрольные сценарии, розовые — отрицательные. Ни одна из этих палитр не является отчётом об успехе или нарушении.
 
-## Updating context
+`boundaries.json` служит оглавлением строк. Конкретная матрица описывает обязательства и сценарии. `SSE` означает Server-Sent Events — события, отправляемые сервером. Файл `SSE.json` в FastMCP описывает проверки доставки ошибок, предельного времени и восстановления. Подтверждающие данные — evidence — содержат измерения или записи анализа исходников. Лог CI показывает, что выполнил конкретный настроенный процесс.
 
-Edit `PROJECTS.json` only after checking a project's actual source/evidence. Run `python scripts/render_context.py`, then `python scripts/check_docs.py`. A documentation refresh cannot turn a historical observation into a fresh runtime result. Inspect the repository's current HEAD and Actions before answering a request about today's live execution.
+## Как обновлять контекст
 
-The new docs, teaching example and visual assets were made with AI assistance. Keep authorship and fix provenance accurate.
+Редактируй `PROJECTS.json` только после проверки фактических исходников и подтверждающих данных проекта. Русский шаблон находится в `templates/AI_CONTEXT.ru.md.in`. Выполни `python scripts/render_context.py`, затем `python scripts/check_docs.py`. Обновление документации не превращает старое наблюдение в новый результат выполнения. Перед ответом о сегодняшнем запуске проверь фактический HEAD репозитория и GitHub Actions.
+
+Новая документация, учебный пример и графические материалы подготовлены с помощью ИИ. Сохраняй точные сведения об авторстве и происхождении исправлений.

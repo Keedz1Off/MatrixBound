@@ -1,23 +1,25 @@
-# AppSec, AI agents and infrastructure
+# AppSec, ИИ-агенты и инфраструктура
 
-[Home](../README.md) · [Cases](CASES.md) · [Infrastructure plan](INFRASTRUCTURE.md)
+**Русский** · [English](AREAS.en.md)
 
-## AppSec / безопасность приложений
+[Главная](../README.md) · [Кейсы](CASES.md) · [Инфраструктурный план](INFRASTRUCTURE.md)
 
-AppSec concerns application behavior: authentication, authorization, input and output handling, state changes and resource ownership. Examples in this portfolio include a notes API, JWT-related seeded faults, and SQLite resource cleanup.
+## AppSec — безопасность приложений
 
-## AI-agent security / безопасность ИИ-агентов
+AppSec охватывает поведение приложения: аутентификацию, авторизацию, обработку входных и выходных данных, изменения состояния и владение ресурсами. Примеры в этом портфолио — API заметок, намеренно внесённые ошибки, связанные с JWT, и освобождение ресурсов SQLite.
 
-An AI agent adds a model that proposes actions and tools that create effects. Untrusted pages, documents, tool results and memory may influence those proposals. Checks still belong at the application and tool boundaries: permission, owner, tenant, destination and action scope.
+## Безопасность ИИ-агентов
 
-AI-agent security therefore shares many AppSec concerns while adding model-mediated paths and prompt-injection scenarios. A tool-permission test alone does not establish a model's resistance to every jailbreak.
+В ИИ-агенте появляется модель, предлагающая действия, и инструменты, создающие реальные эффекты. Недоверенные страницы, документы, результаты инструментов и память могут влиять на эти предложения. Проверки по-прежнему нужны на границах приложения и инструментов: разрешение, владелец, организация, адрес назначения и область действия.
 
-## Infrastructure / DevSecOps
+Поэтому безопасность ИИ-агентов во многом пересекается с AppSec, добавляя пути воздействия через модель и сценарии prompt injection — внедрения посторонних инструкций. Одна проверка прав инструмента не доказывает устойчивость модели ко всем jailbreak — попыткам обойти ограничения.
 
-Infrastructure provides the execution environment: containers, networks, storage, identities, secrets and resource limits. DevSecOps is the practice of integrating security into development and delivery; in this portfolio its infrastructure work has a separate navigation section.
+## Инфраструктура и DevSecOps
 
-The existing FastAPI reference has CI checks. The infrastructure lab remains a learning plan. Terraform, Kubernetes isolation and a deployed AI-agent platform are not claimed as completed projects. [What is planned](INFRASTRUCTURE.md).
+Инфраструктура предоставляет среду выполнения: контейнеры, сети, хранилища, учётные записи, секреты и ограничения ресурсов. DevSecOps — практика включения безопасности в разработку и доставку программ. В этом портфолио инфраструктурной работе посвящён отдельный раздел.
 
-## Programming practice
+В существующей референсной реализации на FastAPI есть проверки CI. Инфраструктурная лаборатория пока остаётся учебным планом. Работа с Terraform, изоляция Kubernetes и развёрнутая платформа ИИ-агентов не заявлены как завершённые проекты. [Что запланировано](INFRASTRUCTURE.md).
 
-[Programming Practice](https://github.com/Keedz1Off/programming-practice) is Stefan's separate workspace for learning to implement programs. A small API client, a recipe resolver or a file reader can belong there even if it is not a security audit. An empty exercise is marked as an exercise, not a completed case study.
+## Практика программирования
+
+[Programming Practice](https://github.com/Keedz1Off/programming-practice) — отдельное место, где Стефан учится самостоятельно писать программы. Небольшой клиент API, программа разбора состава рецепта или чтения файлов могут находиться там и без аудита безопасности. Пустое упражнение помечается как упражнение, а не как законченный исследовательский кейс.

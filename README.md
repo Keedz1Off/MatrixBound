@@ -1,54 +1,56 @@
 # MatrixBound
 
+**Русский** · [English](README.en.md)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/matrixbound-inverse.svg">
   <img src="assets/matrixbound.svg" alt="MatrixBound" width="640">
 </picture>
 
-**Turn an application's rules into tests of what actually happened.**
+**Превращаем правила приложения в проверки того, что произошло на самом деле.**
 
-MatrixBound is Stefan Somin's documented workflow for reviewing application and AI-agent boundaries. Start with a rule, propose ways it could fail, run a controlled scenario, and compare independent observations with the rule. Keep the evidence and repeat the check after changes.
+MatrixBound — задокументированный рабочий процесс Стефана Сомина для проверки границ приложений и ИИ-агентов. Сначала формулируем правило, затем предполагаем, как его можно нарушить, запускаем контролируемый сценарий и сравниваем независимые наблюдения с правилом. Сохраняем подтверждающие данные и повторяем проверку после изменений.
 
-**[Начать по-русски](docs/START-RU.md)** · [English walkthrough](docs/METHOD.md) · [AI context](AI_CONTEXT.md)
+**[Начать с простого объяснения](docs/START-RU.md)** · [Полный разбор метода](docs/METHOD.md) · [Контекст для ИИ](AI_CONTEXT.md)
 
-## Choose where to go
+## Куда перейти
 
-| I want to… | Open |
+| Что хочу понять | Что открыть |
 | --- | --- |
-| Understand the main pipeline | [The method, step by step](docs/METHOD.md) · [По-русски](docs/START-RU.md) |
-| See one simple, executable example | [The burger and the hidden ingredient](docs/BURGER.md) |
-| Understand graphs, boundaries, SSE and evidence | [Reading guide](docs/READING-GUIDE.md) |
-| See the actual findings and their limits | [Case studies and results](docs/CASES.md) |
-| Understand AppSec and AI-agent security | [How the areas fit together](docs/AREAS.md) |
-| Find infrastructure / DevSecOps work | [Learning plan — implementation planned](docs/INFRASTRUCTURE.md) |
-| Follow the code Stefan writes himself | [Programming Practice](https://github.com/Keedz1Off/programming-practice) |
-| Continue this work with an AI assistant | [AI_CONTEXT.md](AI_CONTEXT.md) · [PROJECTS.json](PROJECTS.json) |
+| Как устроен основной пайплайн | [Метод по шагам](docs/METHOD.md) · [Краткое объяснение](docs/START-RU.md) |
+| Как работает простой исполняемый пример | [Бургер и скрытый ингредиент](docs/BURGER.md) |
+| Как читать графы, границы, SSE и подтверждающие данные | [Руководство по материалам](docs/READING-GUIDE.md) |
+| Какие ошибки действительно обнаружены и каковы ограничения выводов | [Кейсы и результаты](docs/CASES.md) |
+| Как связаны AppSec и безопасность ИИ-агентов | [Области работы](docs/AREAS.md) |
+| Где инфраструктура и DevSecOps | [Учебный план: реализация ещё предстоит](docs/INFRASTRUCTURE.md) |
+| Где код, который Стефан пишет самостоятельно | [Практика программирования](https://github.com/Keedz1Off/programming-practice) |
+| Как продолжить работу с ИИ-помощником | [AI_CONTEXT.md](AI_CONTEXT.md) · [Каталог PROJECTS.json](PROJECTS.json) |
 
-## The main pipeline
+## Основной пайплайн
 
 ```mermaid
 flowchart LR
-    Code["Read the relevant code"] --> Boundary["Map the trust boundary"]
-    Boundary --> Rule["Write the invariant"]
-    Rule --> Cases["Choose normal and negative scenarios"]
-    Cases --> Run["Run the scoped experiment"]
-    Run --> Observe["Observe response and actual state"]
-    Observe --> Oracle["Compare with the rule"]
-    Oracle --> Evidence["Record evidence, version and limits"]
-    Evidence --> CI["Repeat the applicable checks in CI"]
+    Code["Разобрать нужный код"] --> Boundary["Найти границу доверия"]
+    Boundary --> Rule["Записать инвариант"]
+    Rule --> Cases["Выбрать разрешённые и отрицательные сценарии"]
+    Cases --> Run["Запустить ограниченный эксперимент"]
+    Run --> Observe["Измерить ответ и фактическое состояние"]
+    Observe --> Oracle["Сравнить наблюдения с правилом"]
+    Oracle --> Evidence["Сохранить данные, версию и ограничения"]
+    Evidence --> CI["Повторять подходящие проверки в CI"]
 ```
 
-AI can help trace code and suggest scenarios. A test oracle judges the measurements. A model's statement that a request was blocked is not itself proof that no side effect occurred.
+ИИ может помогать разбирать код и предлагать сценарии. Проверяющая логика — oracle — оценивает измерения. Сообщение модели о том, что запрос заблокирован, само по себе не доказывает отсутствие побочного эффекта.
 
-## Start with a burger
+## Начни с бургера
 
-![A tomato-free rule, a burger containing ketchup, and a check of the sauce ingredients](assets/burger-invariant.png)
+![Правило без томата, бургер с кетчупом и проверка состава соуса](assets/burger-invariant.png)
 
-A fictional order excludes tomato. Removing tomato slices still violates the rule if the added sauce contains tomato. The useful test checks the final ingredients, including components of the sauce. [Walk through the example and run it](docs/BURGER.md).
+В вымышленном заказе запрещён томат. Если убрать ломтики помидора, но добавить соус с томатом, правило всё равно нарушено. Полезная проверка изучает конечный состав, включая ингредиенты соуса. [Разобрать и запустить пример](docs/BURGER.md).
 
-## What this repository runs
+## Что запускается в этом репозитории
 
-The burger example and documentation checks execute locally and in this repository's CI. They use fictional data and no model API. The project catalog also links existing case studies; each entry states whether its own CI runs the target, checks saved results, or exercises a synthetic local policy. Read [current state](AI_CONTEXT.md) before making a coverage claim.
+Пример с бургером и проверки документации выполняются локально и в CI этого репозитория. Они используют вымышленные данные и обходятся без API модели. Каталог также ссылается на существующие кейсы. В каждом указано, запускает ли его CI целевую программу, проверяет сохранённые результаты или исполняет синтетическую модель правил. Перед выводами об охвате прочитай [текущее состояние](AI_CONTEXT.md).
 
 ```sh
 python -m unittest discover -s tests -v
@@ -56,10 +58,10 @@ python examples/burger/run_demo.py --output results/burger.json
 python scripts/check_docs.py
 ```
 
-## Why use this alongside scanners?
+## Зачем сочетать этот подход со сканерами
 
-The workflow makes an application's own promises testable: who may access a record, whether a denied action changed state, and whether resources were released. A scanner can supply candidate faults or attack inputs. The matrix connects those inputs to the target's rule, the oracle and reproducible evidence. [Comparison and limits](docs/METHOD.md#scanners-and-matrixbound).
+Рабочий процесс делает проверяемыми обещания конкретного приложения: кто имеет доступ к записи, изменилось ли состояние после отказа и освобождены ли ресурсы. Сканер может предложить подозрительные места или атакующие входные данные. Матрица связывает эти входы с правилом приложения, проверяющей логикой и воспроизводимыми подтверждениями. [Сравнение и ограничения](docs/METHOD.md#scanners-and-matrixbound).
 
-Method version: **0.1**. The underlying ideas include invariant-based testing, trust-boundary analysis, controls and regression testing. [Specification](spec/README.md) · [Credits and influences](CREDITS.md).
+Версия метода: **0.1**. В основе — тестирование инвариантов, анализ границ доверия, контрольные сценарии и регрессионные проверки. [Формат записей](spec/README.md) · [Источники и влияния](CREDITS.md).
 
-By [Stefan Somin / Keedz1Off](https://github.com/Keedz1Off) · [Portfolio](https://github.com/Keedz1Off/AboutMe)
+Автор: [Стефан Сомин / Keedz1Off](https://github.com/Keedz1Off) · [Портфолио](https://github.com/Keedz1Off/AboutMe)

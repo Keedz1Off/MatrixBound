@@ -1,30 +1,32 @@
-# Reference implementation: the FastAPI notes lab
+# Референсная реализация: лаборатория заметок на FastAPI
 
-[Home](../README.md) · [Main method](METHOD.md) · [Cases](CASES.md)
+**Русский** · [English](REFERENCE-IMPLEMENTATION.en.md)
 
-The private `appsec-boundary-workflow` repository implements an application-level example. This public page summarizes the behavior already described in Stefan's portfolio; it does not expose the private source or change repository access.
+[Главная](../README.md) · [Основной метод](METHOD.md) · [Кейсы](CASES.md)
 
-## What it checks
+В закрытом репозитории `appsec-boundary-workflow` реализован пример на уровне приложения. Эта публичная страница пересказывает поведение, уже описанное в портфолио Стефана. Она не раскрывает закрытый исходный код и не меняет доступ к репозиторию.
 
-A synthetic FastAPI notes application receives in-process requests from test fixtures. Its matrices cover identity, ownership, input shape and token revocation. A rejected edit must preserve the stored note, even if an error response is returned.
+## Что проверяется
 
-The documented hosted workflow includes:
+Синтетическое приложение заметок на FastAPI получает запросы от тестовых компонентов внутри одного процесса. Его матрицы охватывают идентификацию, владение данными, структуру входных данных и отзыв токена. Отклонённое редактирование должно сохранять исходную заметку, в том числе когда клиенту возвращается ошибка.
 
-1. Comparison of changed Python application symbols with the event base.
-2. Human coverage decisions tied to exact before/after code hashes and scenario IDs.
-3. Catalog checks binding routes to registered matrices and scenarios.
-4. Execution of all registered API scenarios against a fresh synthetic app.
-5. Oracle calibration using two deliberate fault modes.
-6. One local Semgrep rule and collected reports.
+Документированный процесс GitHub Actions включает:
 
-The portfolio's reviewed documentation records 33 pipeline regression tests and 14 API scenarios. These are documented results of that implementation, not test counts for MatrixBound as a whole. A fresh hosted execution is required to make a new runtime claim.
+1. Сравнение изменённых Python-символов приложения с базовой версией события.
+2. Решения человека о покрытии, привязанные к точным хешам кода до и после изменения и идентификаторам сценариев.
+3. Проверки каталога, связывающие маршруты с зарегистрированными матрицами и сценариями.
+4. Выполнение всех зарегистрированных сценариев API на новом экземпляре синтетического приложения.
+5. Калибровку проверяющей логики с двумя намеренно внесёнными режимами ошибки.
+6. Одно локальное правило Semgrep и сбор отчётов.
 
-## What the change gate can establish
+В проверенной документации портфолио записаны 33 регрессионных теста пайплайна и 14 сценариев API. Это документированные результаты данной реализации, а не число тестов MatrixBound в целом. Для нового утверждения о выполнении нужен новый запуск в GitHub Actions.
 
-It checks that decisions reference the relevant code hashes and real scenario IDs. It can reject missing or stale review records. A human still judges whether the selected tests meaningfully cover a change. Every registered scenario runs; automatic selective execution from changed functions is planned.
+## Что подтверждает проверка изменений
 
-## What the delivery demo does
+Она контролирует, что решения ссылаются на нужные хеши кода и существующие идентификаторы сценариев. Отсутствующие или устаревшие записи рецензирования могут быть отклонены. Человек по-прежнему оценивает, содержательно ли выбранные тесты покрывают изменение. Запускается каждый зарегистрированный сценарий; автоматический выбор сценариев по изменённым функциям пока запланирован.
 
-After a passing manual run, it packages verified reports, the source commit and a checksum. The current documented demo does not deploy an application. Docker is an optional local execution path.
+## Что делает демонстрация доставки
 
-This reference belongs under **implementations of the method**. The separate [Infrastructure / DevSecOps plan](INFRASTRUCTURE.md) concerns future environment-level exercises.
+После успешного ручного запуска она упаковывает проверенные отчёты, коммит исходного кода и контрольную сумму. Текущая документированная демонстрация не развёртывает приложение. Docker — необязательный вариант локального запуска.
+
+Эта работа относится к **реализациям метода**. Отдельный [план инфраструктуры и DevSecOps](INFRASTRUCTURE.md) посвящён будущим упражнениям на уровне среды выполнения.

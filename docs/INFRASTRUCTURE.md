@@ -1,32 +1,34 @@
-# Infrastructure / DevSecOps
+# Инфраструктура и DevSecOps
 
-[Home](../README.md) · [How the areas fit](AREAS.md) · [Programming Practice](https://github.com/Keedz1Off/programming-practice)
+**Русский** · [English](INFRASTRUCTURE.en.md)
 
-**Status: learning plan. Infrastructure exercises are not implemented in the lab snapshot reviewed on 2026-12-04.**
+[Главная](../README.md) · [Как связаны направления](AREAS.md) · [Практика программирования](https://github.com/Keedz1Off/programming-practice)
 
-This section reserves a clear place for the environment that runs AI agents. The private `ai-agent-infrastructure-lab` retains its existing visibility. Its graph indexes planned learning areas and is not evidence that these protections have been tested.
+**Состояние: учебный план. На дату проверки 2026-12-04 инфраструктурные упражнения в лаборатории ещё не реализованы.**
 
-| Planned area | What to learn | Example observation |
+Этот раздел посвящён среде, в которой работают ИИ-агенты. Закрытый репозиторий `ai-agent-infrastructure-lab` сохраняет прежний режим доступа. Его граф служит оглавлением запланированных тем и не доказывает, что указанные меры защиты уже проверены.
+
+| Запланированная тема | Что изучить | Пример наблюдения |
 | --- | --- | --- |
-| Execution isolation | Linux processes, Docker users, mounts and permissions | The workload can access its designated data and cannot read the excluded fixture. |
-| Tool permissions | Trusted identity and least privilege | A denied tool request creates no effect. |
-| Network access | Ports, service networks and allowed destinations | The excluded local receiver records zero requests. |
-| Secrets | Where credentials enter a service and how they are scoped | Dummy credentials stay outside model context and reports. |
-| User data isolation | Ownership and tenant boundaries | User A cannot read user B's fixture. |
-| Resource limits | CPU, memory, deadlines and cleanup | A bounded exercise terminates and releases its owned resources. |
+| Изоляция выполнения | Процессы Linux, пользователи Docker, монтирования и права | Программа читает выделенные ей данные и не может прочитать исключённый тестовый файл. |
+| Права инструментов | Доверенная идентификация и минимальные привилегии | Отклонённый запрос инструмента не создаёт эффекта. |
+| Сетевой доступ | Порты, сети сервисов и разрешённые адреса назначения | На исключённом локальном принимающем сервере нет ни одного запроса. |
+| Секреты | Как учётные данные поступают в сервис и чем ограничена область их действия | Фиктивные учётные данные не попадают в контекст модели и отчёты. |
+| Изоляция пользовательских данных | Владелец и границы организаций | Пользователь A не может прочитать тестовые данные пользователя B. |
+| Ограничения ресурсов | Процессор, память, предельное время и очистка | Ограниченное упражнение завершается и освобождает принадлежащие ему ресурсы. |
 
-## Where Terraform fits
+## Где здесь Terraform
 
-Terraform describes and manages infrastructure resources such as networks, machines and access policies. Docker runs applications in containers. A Python test checks a stated property. CI executes the configured checks; a delivery step may deploy a tested version to a named environment.
+Terraform описывает инфраструктурные ресурсы и управляет ими: например, сетями, машинами и политиками доступа. Docker запускает приложения в контейнерах. Python-тест проверяет заданное свойство. CI выполняет настроенные проверки; этап доставки может развернуть проверенную версию в указанном окружении.
 
-The current portfolio's optional “CD demo” bundles reports, a source commit and a checksum. It does not deploy an application. A deployment exercise will be documented here when implemented and tested.
+Текущая необязательная демонстрация «CD demo» в портфолио упаковывает отчёты, коммит исходного кода и контрольную сумму. Она не развёртывает приложение. Упражнение по развёртыванию появится здесь после реализации и проверки.
 
-## First practical sequence
+## Первая практическая последовательность
 
-1. Understand a small service's request, process and logs.
-2. Run it in Docker and inspect its files, network and identity.
-3. Write a normal and a forbidden-action test against the running fixture.
-4. Run those checks in CI.
-5. Add Terraform resources and checks once their actual effects are understood.
+1. Разобрать запрос, процесс и логи небольшого сервиса.
+2. Запустить его в Docker и изучить файлы, сеть и учётную запись процесса.
+3. Написать проверки разрешённого и запрещённого действия на работающей тестовой системе.
+4. Запускать эти проверки в CI.
+5. Добавлять ресурсы Terraform и проверки, когда понятны их фактические эффекты.
 
-Existing application CI is documented separately in the [reference implementation summary](REFERENCE-IMPLEMENTATION.md). Planned infrastructure is not added to its measured coverage.
+Существующий CI приложения описан отдельно в [референсной реализации](REFERENCE-IMPLEMENTATION.md). Запланированная инфраструктура не добавляется к его измеренному покрытию.

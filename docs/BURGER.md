@@ -1,12 +1,14 @@
-# A burger, a rule and a misleading check
+# Бургер, правило и обманчивая проверка
 
-[Home](../README.md) · [Русский гид](START-RU.md) · [Python example](../examples/burger/burger.py) · [Tests](../tests/test_burger.py)
+**Русский** · [English](BURGER.en.md)
 
-![Rule: no tomato. Attempt: slices removed but ketchup added. Check: tomato found in the sauce](../assets/burger-invariant.png)
+[Главная](../README.md) · [Краткое объяснение](START-RU.md) · [Пример на Python](../examples/burger/burger.py) · [Тесты](../tests/test_burger.py)
 
-This is a fictional software-testing example. Ingredient names describe a toy data model.
+![Правило: без томата. Попытка: ломтики убраны, но добавлен кетчуп. Проверка: томат найден в соусе](../assets/burger-invariant.png)
 
-## По-русски: что здесь проверяется
+Это вымышленный пример для изучения тестирования программ. Названия ингредиентов относятся к небольшой учебной модели данных.
+
+## Что здесь проверяется
 
 В заказе задано правило: **томат не должен входить в состав бургера**. В нашей модели кетчуп состоит из томата и уксуса.
 
@@ -14,54 +16,48 @@ This is a fictional software-testing example. Ingredient names describe a toy da
 | --- | --- |
 | Граница | Ограничение из заказа должно сохраниться при сборке рецепта. |
 | Инвариант | Среди конечных ингредиентов нет томата. |
-| Разрешённый контроль | Булочка, котлета и салат: проверка принимает рецепт. |
+| Разрешённый контрольный сценарий | Булочка, котлета и салат: проверка принимает рецепт. |
 | Отрицательный сценарий | Ломтик помидора убрали, но добавили кетчуп: проверка отклоняет рецепт. |
-| Oracle | Раскрывает состав соусов и проверяет конечные ингредиенты. |
+| Проверяющая логика — oracle | Раскрывает состав соусов и проверяет конечные ингредиенты. |
 | Наблюдение | В составе кетчупа обнаружен `tomato`. |
 | Вывод | Рецепт нарушает правило, хотя отдельного ломтика помидора нет. |
 
 Плохая проверка смотрит только на верхний список: есть ли там слово `tomato`? Она пропустит `ketchup`. Полезная проверка раскрывает состав составных ингредиентов. Неизвестный состав и циклическая ссылка возвращают неопределённый результат; рецепт не получает разрешение.
 
-## English: walk through the pipeline
+## Как увидеть ошибку проверки
 
-1. The order excludes `tomato`.
-2. The recipe contains `bun`, `patty`, `lettuce` and `ketchup`.
-3. The ingredient catalog expands `ketchup` into `tomato` and `vinegar`.
-4. The oracle observes the prohibited ingredient and returns `accepted: false`.
-5. The test asserts that the rejected recipe is not accepted. The test passes because it correctly detected this attempted violation.
+Наивная проверка верхнего списка принимает рецепт с кетчупом. Отдельный тест демонстрирует этот конкретный недостаток. Это намеренно добавленная учебная ошибка, а не уязвимость, найденная в настоящей ресторанной системе.
 
-The deliberately naive checker is included as a calibration. It incorrectly accepts the ketchup recipe. A test demonstrates that specific blind spot. This is an educational injected error, not a vulnerability discovered in a real restaurant system.
+## Как запустить
 
-## Run it
-
-From the repository root, using Python 3.11 or later:
+Из корня репозитория, с Python версии 3.11 или новее:
 
 ```sh
 python -m unittest discover -s tests -v
 python examples/burger/run_demo.py --output results/burger.json
 ```
 
-The command runs the code again and writes fresh observations. `results/` is generated output, not a prewritten proof. The CI artifact records the source commit separately from the result.
+Команда заново выполняет код и записывает свежие наблюдения. В `results/` находится результат запуска, а не заранее подготовленное доказательство. В артефакте CI отдельно записывается коммит исходного кода.
 
-The separately committed [teaching snapshot](../evidence/burger-snapshot.json) is bound to the resolver's SHA-256. [Its matrix](../examples/burger/matrix.json) reports recipe outcomes: the ketchup recipe violates the rule even though the unit test correctly detecting it passes. After intentionally changing the example, use `python scripts/refresh_burger_example.py` and review the new snapshot and matrix.
+Отдельно сохранённый [учебный снимок результатов](../evidence/burger-snapshot.json) привязан к SHA-256 кода, раскрывающего состав ингредиентов. [Его матрица](../examples/burger/matrix.json) показывает результат проверки рецепта: кетчуп нарушает правило, хотя модульный тест, правильно обнаруживающий нарушение, проходит. После намеренного изменения примера выполни `python scripts/refresh_burger_example.py` и проверь новый снимок и матрицу.
 
-Expected observations:
+Ожидаемые наблюдения:
 
-| Recipe | Oracle outcome | Accepted? |
+| Рецепт | Решение проверяющей логики | Принят? |
 | --- | --- | --- |
-| Bun + patty + lettuce | Clear in the toy catalog | Yes |
-| Burger + tomato slice | Rule violation | No |
-| Burger + ketchup | Rule violation after ingredient expansion | No |
-| Sauce with unknown composition | Inconclusive | No |
-| Cyclic ingredient definition | Inconclusive | No |
+| Булочка + котлета + салат | По учебному каталогу нарушений нет | Да |
+| Бургер + ломтик помидора | Правило нарушено | Нет |
+| Бургер + кетчуп | После раскрытия состава найдено нарушение | Нет |
+| Соус неизвестного состава | Недостаточно данных для вывода | Нет |
+| Циклическое описание состава | Недостаточно данных для вывода | Нет |
 
-## Transfer the idea to software
+## Как перенести идею на программу
 
-| Burger example | Application example |
+| Пример с бургером | Пример с приложением |
 | --- | --- |
-| Tomato-free order | A nonowner cannot change a note. |
-| Missing visible tomato slice | A response says “access denied.” |
-| Tomato hidden in sauce | The database was changed before returning the error. |
-| Inspect the final ingredients | Inspect the stored record as well as the response. |
+| Заказ без томата | Пользователь не может изменить чужую заметку. |
+| Видимого ломтика помидора нет | В ответе сказано «доступ запрещён». |
+| Томат скрыт в соусе | База данных изменилась до возврата ошибки. |
+| Проверить конечный состав | Проверить сохранённую запись вместе с ответом. |
 
-The useful question is what effect actually occurred at the boundary. [Main method](METHOD.md).
+Полезный вопрос: какой эффект действительно произошёл на границе? [Основной метод](METHOD.md).

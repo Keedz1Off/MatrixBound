@@ -1,19 +1,21 @@
-# Working on MatrixBound
+# Работа с MatrixBound
 
-Read `AI_CONTEXT.md`, then `PROJECTS.json` and the relevant case's `GUIDE.md` before changing or describing this portfolio. `CURRENT_STATE.json` is a dated snapshot; query the actual HEAD and Actions when a fresh execution status is needed. Other assistants may need the user to attach these files explicitly.
+**Русский** · [English](AGENTS.en.md)
 
-## Accuracy
+Перед изменением или описанием портфолио прочитай `AI_CONTEXT.md`, затем `PROJECTS.json` и `GUIDE.md` соответствующего кейса. `CURRENT_STATE.json` — снимок состояния на указанную дату. Для сведений о новом выполнении проверь фактический HEAD и GitHub Actions. Другим ИИ-помощникам пользователь при необходимости должен явно передать эти файлы.
 
-- Preserve the distinction between original findings, known-bug reproduction, local/upstream fixes, seeded faults and planned work.
-- Never describe a saved-evidence CI check as a fresh run of its original target.
-- Keep scope, tested revisions, independent observations and limits beside each result.
-- Do not infer pass/fail from graph colors or treat every matrix row as a vulnerability.
-- Preserve attribution to Sera5imSec, upstream maintainers and established testing practices.
-- Keep private repositories private; do not copy private source into this public guide.
+## Точность
 
-## Maintenance
+- Различай собственные находки, воспроизведения известных багов, локальные и исходные исправления, намеренно внесённые учебные ошибки и запланированную работу.
+- Не описывай CI, проверяющий сохранённые данные, как новый запуск исходной целевой программы.
+- Указывай рядом с результатом область проверки, версии, независимые наблюдения и ограничения.
+- Не определяй успех или неудачу по цветам графа и не считай каждую строку матрицы уязвимостью.
+- Сохраняй ссылки на вклад Sera5imSec, сопровождающих исходных проектов и установившиеся практики тестирования.
+- Сохраняй приватность закрытых репозиториев. Не копируй их исходный код в это публичное руководство.
 
-`PROJECTS.json` is the canonical project catalog. After factual updates run:
+## Обновление
+
+`PROJECTS.json` — основной каталог проектов. После изменения фактических сведений выполни:
 
 ```sh
 python scripts/render_context.py
@@ -21,8 +23,8 @@ python scripts/check_docs.py
 python -m unittest discover -s tests -v
 ```
 
-Do not rewrite historical case evidence to make a current check pass. Explain the changed scope instead. Do not count unimplemented infrastructure plans as test coverage.
+Не переписывай исторические измерения кейсов ради прохождения текущей проверки. Объясняй изменение области проверки. Не засчитывай нереализованные инфраструктурные планы в тестовое покрытие.
 
-## Teaching preference
+## Предпочтения при обучении
 
-Stefan wants to write his new programming exercises and future agent-security library himself. Explain concepts, give a small task, and review his attempt. Do not automatically implement those exercises or claim the AI-generated teaching example is his unaided work. An explicit later request can authorize implementation.
+Стефан хочет самостоятельно писать новые упражнения по программированию и будущую библиотеку безопасности агентов. Объясняй понятия, ставь небольшую задачу и разбирай его попытку. Не реализуй эти упражнения автоматически и не представляй созданный с ИИ учебный пример как полностью самостоятельную работу Стефана. Позднейший явный запрос может разрешить реализацию.

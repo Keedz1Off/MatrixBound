@@ -6,21 +6,39 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
 
+def english_cases(project):
+    lines=['# Case studies and recorded results','','[Русский](CASES.md) · **English**','',
+           '[Home](../README.en.md) · [Reading guide (Russian)](READING-GUIDE.md) · [Machine-readable catalog](../PROJECTS.json)','',
+           'The labels distinguish original findings, known-bug reproductions, synthetic integration failures and educational faults. Counts belong to the stated experiment, not to the method as a whole.','',
+           '| Project | Work classification | Current CI |','| --- | --- | --- |']
+    for case in project['cases']:
+        lines.append(f"| [{case['name']}]({case['guide']}) | {case['classification']} | {case['ci']} |")
+    for case in project['cases']:
+        lines += ['',f"## {case['name']}",'',f"**{case['classification']}.** {case['finding']}",'',case['limits'],'',
+                  f"**What CI runs:** {case['ci_details']}",'',
+                  f"[Read the case]({case['guide']}) · [Readable rows]({case['readable_matrices']}) · [Evidence]({case['evidence']})"]
+    lines += ['','## Reference, infrastructure and practice','',
+              'The [FastAPI reference](REFERENCE-IMPLEMENTATION.en.md) is a private synthetic implementation with a public explanation. The [infrastructure plan](INFRASTRUCTURE.en.md) is separate. [Programming Practice]('+project['practice']['url']+') contains a new exercise scaffold, not completed security findings.','',
+              "No result here assigns the author another researcher's findings. See [credits](../CREDITS.en.md).",'']
+    return '\n'.join(lines)
+
+
 def render() -> dict[str,str]:
     project=json.loads((ROOT/'PROJECTS.json').read_text(encoding='utf-8'))
     cases=project['cases']
-    summary=['# Case studies and recorded results','','[Home](../README.md) · [Reading guide](READING-GUIDE.md) · [Machine-readable catalog](../PROJECTS.json)','',
-             'The labels distinguish original findings, known-bug reproductions, synthetic integration failures and educational faults. Counts belong to the stated experiment, not to the method as a whole.','',
-             '| Project | Work classification | Current CI |','| --- | --- | --- |']
+    summary=['# Кейсы и сохранённые результаты','','**Русский** · [English](CASES.en.md)','',
+             '[Главная](../README.md) · [Как читать материалы](READING-GUIDE.md) · [Каталог для программ](../PROJECTS.json)','',
+             'Здесь отдельно обозначены собственные находки, воспроизведения известных багов, нарушения в синтетических приложениях и учебные ошибки. Числа относятся к конкретному эксперименту, а не ко всему методу.','',
+             '| Проект | Вид работы | Что запускает CI |','| --- | --- | --- |']
     for c in cases:
-        summary.append(f"| [{c['name']}]({c['guide']}) | {c['classification']} | {c['ci']} |")
+        summary.append(f"| [{c.get('name_ru',c['name'])}]({c['guide']}) | {c['classification_ru']} | {c['ci_ru']} |")
     for c in cases:
-        summary += ['',f"## {c['name']}",'',f"**{c['classification_ru']}.** {c['finding_ru']}",'',c['limits_ru'],'',
+        summary += ['',f"## {c.get('name_ru',c['name'])}",'',f"**{c['classification_ru']}.** {c['finding_ru']}",'',c['limits_ru'],'',
                     f"**Что запускает CI:** {c['ci_ru']}",'',
-                    f"[Читать кейс]({c['guide']}) · [Короткие строки]({c['readable_matrices']}) · [Доказательства]({c['evidence']})"]
-    summary += ['', '## Reference, infrastructure and practice','',
-                'The [FastAPI reference](REFERENCE-IMPLEMENTATION.md) is a private synthetic implementation with a public explanation. The [infrastructure plan](INFRASTRUCTURE.md) is separate. [Programming Practice]('+project['practice']['url']+') contains a new exercise scaffold, not completed security findings.','',
-                'No result here assigns the author another researcher\'s findings. See [credits](../CREDITS.md).','']
+                    f"[Читать кейс]({c['guide']}) · [Краткие строки матриц]({c['readable_matrices']}) · [Подтверждающие данные]({c['evidence']})"]
+    summary += ['', '## Референсная реализация, инфраструктура и практика','',
+                '[Референсный пример на FastAPI](REFERENCE-IMPLEMENTATION.md) — закрытая синтетическая реализация с публичным описанием. [Инфраструктурный план](INFRASTRUCTURE.md) вынесен отдельно. В [Programming Practice]('+project['practice']['url']+') находится новая структура упражнений, а не завершённые исследования безопасности.','',
+                'Результаты не приписывают автору находки других исследователей. Смотри [источники и влияния](../CREDITS.md).','']
     state={'schema_version':'0.1','method':'MatrixBound','method_version':'0.1','reviewed_date':project['reviewed_date'],
            'status_type':'Reviewed documentation snapshot; inspect live Actions for a new run',
            'source_catalog':'PROJECTS.json','case_count':len(cases),
@@ -78,7 +96,15 @@ Edit `PROJECTS.json` only after checking a project's actual source/evidence. Run
 
 The new docs, teaching example and visual assets were made with AI assistance. Keep authorship and fix provenance accurate.
 '''
-    return {'docs/CASES.md':'\n'.join(summary),'AI_CONTEXT.md':ai,'CURRENT_STATE.json':json.dumps(state,ensure_ascii=False,indent=2)+'\n'}
+    ai_en=ai.replace('# AI context: MatrixBound\n', '# AI context: MatrixBound\n\n[Русский](AI_CONTEXT.md) · **English**\n',1)
+    for name in ['README','docs/METHOD','docs/CASES','CREDITS']:
+        ai_en=ai_en.replace(f'`{name}.md`',f'`{name}.en.md`')
+    ai_en=ai_en.replace('`docs/START-RU.md` and', '`docs/START-RU.md` (Russian) and')
+    ai_en=ai_en.replace('`docs/READING-GUIDE.md`:','`docs/READING-GUIDE.md` (Russian):')
+    ai_ru=(ROOT/'templates/AI_CONTEXT.ru.md.in').read_text(encoding='utf-8').format(
+        reviewed_date=project['reviewed_date'],unit_tests=project['teaching_example']['unit_tests'],case_count=len(cases))
+    return {'docs/CASES.md':'\n'.join(summary),'docs/CASES.en.md':english_cases(project),
+            'AI_CONTEXT.md':ai_ru,'AI_CONTEXT.en.md':ai_en,'CURRENT_STATE.json':json.dumps(state,ensure_ascii=False,indent=2)+'\n'}
 
 
 def main() -> None:
@@ -89,8 +115,8 @@ def main() -> None:
             if not path.exists() or path.read_text(encoding='utf-8')!=text:
                 raise SystemExit(f'Stale generated file: {relative}. Run python scripts/render_context.py')
         else:
-            path.parent.mkdir(parents=True,exist_ok=True);path.write_text(text,encoding='utf-8')
-    print('Context and case catalog are consistent.' if args.check else 'Context and case catalog refreshed.')
+            path.parent.mkdir(parents=True,exist_ok=True);path.write_text(text,encoding='utf-8',newline='\n')
+    print('Context and case catalog are consistent in both languages.' if args.check else 'Context and case catalog refreshed in both languages.')
 
 
 if __name__=='__main__':main()
