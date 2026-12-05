@@ -65,3 +65,11 @@ The workflow makes an application's own promises testable: who may access a reco
 Method version: **0.1**. The underlying ideas include invariant-based testing, trust-boundary analysis, controls and regression testing. [Specification](spec/README.en.md) · [Credits and influences](CREDITS.en.md).
 
 By [Stefan Somin / Keedz1Off](https://github.com/Keedz1Off) · [Portfolio](https://github.com/Keedz1Off/AboutMe)
+
+<!-- scenario-graph-guide -->
+## Graph legend
+
+Green branches are normal scenarios; pink branches are negative scenarios. Colors encode scenario kind, not pass/fail. Dashed / PLANNED branches have no confirmed execution. Outcomes and evidence states are written separately. Sections remain labeled; edges show membership, not runtime calls.
+
+[Reading guide and Obsidian instructions](docs/READING-GUIDE.md).
+<!-- /scenario-graph-guide -->

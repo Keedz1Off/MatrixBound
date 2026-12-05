@@ -39,7 +39,7 @@ AI helps with source analysis and scenario proposals. An oracle evaluates actual
 
 ## Reading the graphics and files
 
-The existing portfolio graphs use group colors and index membership links. The referenced Sera5imSec Browser Use graph uses green normal controls and pink negative scenarios. Neither palette is a pass/fail report.
+Green branches are normal scenarios; pink branches are negative scenarios. Colors encode scenario kind, not pass/fail. Dashed / PLANNED branches have no confirmed execution. Outcomes and evidence states are written separately. Sections remain labeled; edges show membership, not runtime calls. Each case's GRAPH.md explains its catalog and planned branches; no new target execution is implied.
 
 `boundaries.json` indexes rows. A specific matrix describes obligations/scenarios. `SSE` means Server-Sent Events; FastMCP's `SSE.json` documents error-delivery/deadline/recovery checks. Evidence is the supporting measurement or source record. A CI log describes what that particular configured workflow executed.
 

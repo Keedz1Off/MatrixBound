@@ -42,7 +42,7 @@ def render() -> dict[str,str]:
     state={'schema_version':'0.1','method':'MatrixBound','method_version':'0.1','reviewed_date':project['reviewed_date'],
            'status_type':'Reviewed documentation snapshot; inspect live Actions for a new run',
            'source_catalog':'PROJECTS.json','case_count':len(cases),
-           'runtime_in_this_repo':project['teaching_example'],
+           'runtime_in_this_repo':project['teaching_example'], 'graph_view':project.get('graph_view',{}),
            'linked_project_modes':{c['repo']:c['ci'] for c in cases},
            'infrastructure':project['infrastructure'], 'practice':project['practice'],
            'agent_boundary_library':project['stopped_work']['agent_boundary_library'],
@@ -86,7 +86,7 @@ AI helps with source analysis and scenario proposals. An oracle evaluates actual
 
 ## Reading the graphics and files
 
-The existing portfolio graphs use group colors and index membership links. The referenced Sera5imSec Browser Use graph uses green normal controls and pink negative scenarios. Neither palette is a pass/fail report.
+Green branches are normal scenarios; pink branches are negative scenarios. Colors encode scenario kind, not pass/fail. Dashed / PLANNED branches have no confirmed execution. Outcomes and evidence states are written separately. Sections remain labeled; edges show membership, not runtime calls. Each case's GRAPH.md explains its catalog and planned branches; no new target execution is implied.
 
 `boundaries.json` indexes rows. A specific matrix describes obligations/scenarios. `SSE` means Server-Sent Events; FastMCP's `SSE.json` documents error-delivery/deadline/recovery checks. Evidence is the supporting measurement or source record. A CI log describes what that particular configured workflow executed.
 
