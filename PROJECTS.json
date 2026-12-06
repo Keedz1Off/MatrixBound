@@ -188,12 +188,14 @@
   },
   "graph_view": {
     "version": 2,
-    "updated": "2026-12-05",
+    "updated": "2026-12-06",
     "green": "normal scenario",
     "pink": "negative scenario",
     "planned": "No confirmed execution; excluded from executed coverage",
     "outcomes": "Separate textual evidence states and original source records",
-    "source": "Per-case docs/graph-scenarios.json"
+    "source": "Per-case docs/graph-scenarios.json",
+    "language": "en",
+    "style": "Compact rule hubs and scenario dots"
   },
   "workflow_areas": [
     {

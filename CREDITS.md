@@ -4,7 +4,7 @@
 
 MatrixBound — название задокументированного рабочего процесса Стефана Сомина и формата его портфолио. Тестирование инвариантов, анализ границ доверия, отрицательные контрольные сценарии и регрессионное тестирование — давно известные практики. Проект не заявляет об их изобретении.
 
-- [Матрица границ EKS с CI от Sera5imSec](https://github.com/Sera5imSec/eks-boundary-matrix-ci) и [матрицы Browser Use Agent](https://github.com/Sera5imSec/browser-use-agent-matrices) повлияли на организацию работы вокруг матриц и представление границ в виде графа. В руководстве отдельно объясняется разница между легендой этих графов и существующими графами-оглавлениями нашего портфолио.
+- [Матрица границ EKS с CI от Sera5imSec](https://github.com/Sera5imSec/eks-boundary-matrix-ci) и [матрицы Browser Use Agent](https://github.com/Sera5imSec/browser-use-agent-matrices) повлияли на организацию работы вокруг матриц и представление границ в виде графа. В наших графах зелёный обозначает обычный сценарий, розовый — отрицательный; результаты и подтверждения указаны отдельно. [Легенда](docs/READING-GUIDE.md).
 - [Руководство OWASP по авторизации](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) описывает отказ по умолчанию и проверку доступа при каждом запросе.
 - [Руководство OWASP по защите от prompt injection](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) рассматривает права, проверку параметров и независимый контроль на границах инструментов.
 - [NVIDIA garak](https://github.com/NVIDIA/garak) упоминается как дополняющий инструмент для проверок. Сравнительного доказательства превосходства над ним в этом проекте нет.
