@@ -20,7 +20,7 @@ MatrixBound is Stefan Somin's documented workflow for reviewing application and 
 - [Reading guide](docs/READING-GUIDE.md)
 - [Case studies and results](docs/CASES.en.md)
 - [How the areas fit together](docs/AREAS.en.md)
-- [Learning plan — implementation planned](docs/INFRASTRUCTURE.en.md)
+- [Infrastructure / DevSecOps — WIP](docs/INFRASTRUCTURE.en.md)
 - [Programming Practice](https://github.com/Keedz1Off/programming-practice)
 - [AI_CONTEXT.md](AI_CONTEXT.en.md) · [PROJECTS.json](PROJECTS.json)
 

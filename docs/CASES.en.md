@@ -77,6 +77,6 @@ This contribution concerns Web3. Future royalty credits could be attributed to t
 
 ## Reference, infrastructure and practice
 
-The [FastAPI reference](REFERENCE-IMPLEMENTATION.en.md) is a private synthetic implementation with a public explanation. The [infrastructure plan](INFRASTRUCTURE.en.md) is separate. [Programming Practice](https://github.com/Keedz1Off/programming-practice) contains a new exercise scaffold, not completed security findings.
+The [FastAPI reference](REFERENCE-IMPLEMENTATION.en.md) is a private synthetic implementation with a public explanation. The [infrastructure section](INFRASTRUCTURE.en.md) is a WIP placeholder. [Programming Practice](https://github.com/Keedz1Off/programming-practice) contains a new exercise scaffold, not completed security findings.
 
 No result here assigns the author another researcher's findings. See [credits](../CREDITS.en.md).

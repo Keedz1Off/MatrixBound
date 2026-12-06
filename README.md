@@ -20,7 +20,7 @@ MatrixBound — задокументированный рабочий проце
 - [Руководство по материалам](docs/READING-GUIDE.md)
 - [Кейсы и результаты](docs/CASES.md)
 - [Области работы](docs/AREAS.md)
-- [Учебный план: реализация ещё предстоит](docs/INFRASTRUCTURE.md)
+- [Инфраструктура / DevSecOps — WIP](docs/INFRASTRUCTURE.md)
 - [Практика программирования](https://github.com/Keedz1Off/programming-practice)
 - [AI_CONTEXT.md](AI_CONTEXT.md) · [Каталог PROJECTS.json](PROJECTS.json)
 

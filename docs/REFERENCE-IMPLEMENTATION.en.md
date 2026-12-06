@@ -29,4 +29,4 @@ It checks that decisions reference the relevant code hashes and real scenario ID
 
 After a passing manual run, it packages verified reports, the source commit and a checksum. The current documented demo does not deploy an application. Docker is an optional local execution path.
 
-This reference belongs under **implementations of the method**. The separate [Infrastructure / DevSecOps plan](INFRASTRUCTURE.en.md) concerns future environment-level exercises.
+This reference belongs under **implementations of the method**. The separate [Infrastructure / DevSecOps section](INFRASTRUCTURE.en.md) is a WIP placeholder for future environment-level practice.

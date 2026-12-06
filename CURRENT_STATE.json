@@ -33,9 +33,14 @@
   "infrastructure": {
     "repo": "ai-agent-infrastructure-lab",
     "visibility": "private",
-    "status": "planned",
+    "status": "work_in_progress",
     "implemented_exercises_claimed": 0,
-    "public_plan": "docs/INFRASTRUCTURE.md"
+    "public_plan": "docs/INFRASTRUCTURE.md",
+    "updated": "2026-12-06",
+    "tracked_files": [
+      "README.md"
+    ],
+    "graph_available": false
   },
   "practice": {
     "repo": "programming-practice",

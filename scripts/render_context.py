@@ -18,7 +18,7 @@ def english_cases(project):
                   f"**What CI runs:** {case['ci_details']}",'',
                   f"[Read the case]({case['guide']}) · [Readable rows]({case['readable_matrices']}) · [Evidence]({case['evidence']})"]
     lines += ['','## Reference, infrastructure and practice','',
-              'The [FastAPI reference](REFERENCE-IMPLEMENTATION.en.md) is a private synthetic implementation with a public explanation. The [infrastructure plan](INFRASTRUCTURE.en.md) is separate. [Programming Practice]('+project['practice']['url']+') contains a new exercise scaffold, not completed security findings.','',
+              'The [FastAPI reference](REFERENCE-IMPLEMENTATION.en.md) is a private synthetic implementation with a public explanation. The [infrastructure section](INFRASTRUCTURE.en.md) is a WIP placeholder. [Programming Practice]('+project['practice']['url']+') contains a new exercise scaffold, not completed security findings.','',
               "No result here assigns the author another researcher's findings. See [credits](../CREDITS.en.md).",'']
     return '\n'.join(lines)
 
@@ -37,7 +37,7 @@ def render() -> dict[str,str]:
                     f"**Что запускает CI:** {c['ci_ru']}",'',
                     f"[Читать кейс]({c['guide']}) · [Краткие строки матриц]({c['readable_matrices']}) · [Подтверждающие данные]({c['evidence']})"]
     summary += ['', '## Референсная реализация, инфраструктура и практика','',
-                '[Референсный пример на FastAPI](REFERENCE-IMPLEMENTATION.md) — закрытая синтетическая реализация с публичным описанием. [Инфраструктурный план](INFRASTRUCTURE.md) вынесен отдельно. В [Programming Practice]('+project['practice']['url']+') находится новая структура упражнений, а не завершённые исследования безопасности.','',
+                '[Референсный пример на FastAPI](REFERENCE-IMPLEMENTATION.md) — закрытая синтетическая реализация с публичным описанием. [Инфраструктурный раздел](INFRASTRUCTURE.md) пока содержит WIP-заглушку. В [Programming Practice]('+project['practice']['url']+') находится новая структура упражнений, а не завершённые исследования безопасности.','',
                 'Результаты не приписывают автору находки других исследователей. Смотри [источники и влияния](../CREDITS.md).','']
     state={'schema_version':'0.1','method':'MatrixBound','method_version':'0.1','reviewed_date':project['reviewed_date'],
            'status_type':'Reviewed documentation snapshot; inspect live Actions for a new run',
@@ -71,7 +71,7 @@ AI helps with source analysis and scenario proposals. An oracle evaluates actual
 - This repository has an executable fictional burger example with {project['teaching_example']['unit_tests']} unit tests. It uses no LLM/API key. The committed snapshot identifies the resolver's source hash; CI writes fresh observations and the run's source commit as artifacts.
 - The catalog links {len(cases)} public case studies. Most verify retained historical evidence. The LangGraph integration also includes separate local runtime suites.
 - The private FastAPI reference has a documented change-review gate and runtime scenarios. Its prior documented counts are not new execution results from this repository.
-- Infrastructure / DevSecOps remains a separately marked learning plan. No completed Terraform/Kubernetes agent platform is claimed.
+- Infrastructure Lab was cleared on 2026-12-06. The private repository contains only a README placeholder, with no graph or implemented exercises. Infrastructure / DevSecOps remains a future practice area.
 - Programming Practice is a new scaffold for Stefan's own implementation exercises.
 - The proposed `agent_boundary` library was stopped before implementation. Stefan wants to write it himself with explanations and small exercises. Do not silently implement it as a side task.
 
