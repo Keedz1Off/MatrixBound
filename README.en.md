@@ -4,51 +4,51 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/matrixbound-inverse.svg">
-  <img src="assets/matrixbound.svg" alt="MatrixBound" width="640">
+  <img src="assets/matrixbound.svg" alt="MatrixBound" width="520">
 </picture>
 
-**Turn an application's rules into tests of what actually happened.**
+**One security-testing method, adapted to the target.**
 
-MatrixBound is Stefan Somin's documented workflow for reviewing application and AI-agent boundaries. Start with a rule, propose ways it could fail, run a controlled scenario, and compare independent observations with the rule. Keep the evidence and repeat the check after changes.
+Boundary → rule → normal and negative scenarios → observed effects → evidence → regression checks.
 
-**[Начать по-русски](docs/START-RU.md)** · [English walkthrough](docs/METHOD.en.md) · [AI context](AI_CONTEXT.en.md)
+## 1. Programming Practice
 
-## Choose where to go
+My practice writing **Python tests**: turn a rule into inputs, assertions and a repeatable check.
 
-- [The method, step by step](docs/METHOD.en.md) · [По-русски](docs/START-RU.md)
-- [The burger and the hidden ingredient](docs/BURGER.en.md)
-- [Reading guide](docs/READING-GUIDE.md)
-- [Case studies and results](docs/CASES.en.md)
-- [How the areas fit together](docs/AREAS.en.md)
-- [Infrastructure / DevSecOps — WIP](docs/INFRASTRUCTURE.en.md)
-- [Programming Practice](https://github.com/Keedz1Off/programming-practice)
-- [AI_CONTEXT.md](AI_CONTEXT.en.md) · [PROJECTS.json](PROJECTS.json)
+[Practice repository](https://github.com/Keedz1Off/programming-practice) · [How I use the method](docs/AREAS.en.md#programming-practice)
 
-## The main pipeline
+## 2. Cloud Security / DevSecOps
 
-```mermaid
-flowchart LR
-    Code["Read the relevant code"] --> Boundary["Map the trust boundary"]
-    Boundary --> Rule["Write the invariant"]
-    Rule --> Cases["Choose normal and negative scenarios"]
-    Cases --> Run["Run the scoped experiment"]
-    Run --> Observe["Observe response and actual state"]
-    Observe --> Oracle["Compare with the rule"]
-    Oracle --> Evidence["Record evidence, version and limits"]
-    Evidence --> CI["Repeat the applicable checks in CI"]
-```
+**Planned.** Infrastructure config / Terraform plan → IAM, network and secret rules → configuration checks and sandbox tests → CI gate.
 
-AI can help trace code and suggest scenarios. A test oracle judges the measurements. A model's statement that a request was blocked is not itself proof that no side effect occurred.
+Includes **Network Security**: permitted routes, blocked destinations and workload isolation.
 
-## Start with a burger
+[Adapted workflow](docs/AREAS.en.md#cloud-security-devsecops) · [Lab status](docs/INFRASTRUCTURE.en.md)
 
-![A tomato-free rule, a burger containing ketchup, and a check of the sauce ingredients](assets/burger-invariant.png)
+## 3. Azure Security
 
-A fictional order excludes tomato. Removing tomato slices still violates the rule if the added sauce contains tomato. The useful test checks the final ingredients, including components of the sauce. [Walk through the example and run it](docs/BURGER.en.md).
+**Planned.** Identity + resource + effective permissions → allowed and denied access tests → actual resource response → regression after changes.
 
-## What this repository runs
+Focus: Azure RBAC, managed identities, Key Vault and network access.
 
-The burger example and documentation checks execute locally and in this repository's CI. They use fictional data and no model API. The project catalog also links existing case studies; each entry states whether its own CI runs the target, checks saved results, or exercises a synthetic local policy. Read [current state](AI_CONTEXT.en.md) before making a coverage claim.
+[Adapted workflow](docs/AREAS.en.md#azure-security)
+
+## 4. AppSec / AI-agent Security
+
+Application or tool boundary → authorization / state rule → normal and negative scenarios → response and side effects → regression.
+
+Published cases cover API and tool permissions, client error handling, shared state and resource cleanup. Each case states what its CI actually runs.
+
+[Adapted workflow](docs/AREAS.en.md#appsec-ai-agent-security) · [Cases and results](docs/CASES.en.md) · [FastAPI reference](docs/REFERENCE-IMPLEMENTATION.en.md)
+
+---
+
+[Method](docs/METHOD.en.md) · [Simple burger example](docs/BURGER.en.md) · [Graph legend](docs/READING-GUIDE.md) · [AI context](AI_CONTEXT.en.md) · [Credits](CREDITS.en.md)
+
+AI assists with source review and scenario design; I verify suggestions against code and observations.
+
+<details>
+<summary>Run this repository's example and documentation checks</summary>
 
 ```sh
 python -m unittest discover -s tests -v
@@ -56,14 +56,6 @@ python examples/burger/run_demo.py --output results/burger.json
 python scripts/check_docs.py
 ```
 
-## Why use this alongside scanners?
+These commands run the fictional burger example and documentation checks. Cloud and Azure implementations are not included.
 
-The workflow makes an application's own promises testable: who may access a record, whether a denied action changed state, and whether resources were released. A scanner can supply candidate faults or attack inputs. The matrix connects those inputs to the target's rule, the oracle and reproducible evidence. [Comparison and limits](docs/METHOD.en.md#scanners-and-matrixbound).
-
-Method version: **0.1**. The underlying ideas include invariant-based testing, trust-boundary analysis, controls and regression testing. [Specification](spec/README.en.md) · [Credits and influences](CREDITS.en.md).
-
-By [Stefan Somin / Keedz1Off](https://github.com/Keedz1Off) · [Portfolio](https://github.com/Keedz1Off/AboutMe)
-
-<!-- scenario-graph-guide -->
-[Diagram and short legend (Russian)](docs/READING-GUIDE.md)
-<!-- /scenario-graph-guide -->
+</details>

@@ -1,11 +1,10 @@
-# Infrastructure / DevSecOps
+# Cloud Security / DevSecOps — lab status
 
-[Русский](INFRASTRUCTURE.md) · **English**
+[Русский](INFRASTRUCTURE.md) · **English** · [Home](../README.en.md)
 
-[Home](../README.en.md) · [How the areas fit](AREAS.en.md)
+**Work in progress.** Infrastructure Lab contains only a README placeholder. No cloud environment or runtime test suite is implemented there.
 
-**Work in progress.** Infrastructure Lab materials were removed on 2026-12-06. The private repository contains only a README placeholder; it currently has no graph or implemented exercises.
+- [Cloud / DevSecOps workflow, including Network Security](AREAS.en.md#cloud-security-devsecops)
+- [Azure Security workflow](AREAS.en.md#azure-security)
 
-This remains a future practice area for AI-agent execution environments: containers, networks, permissions, secrets and resource limits.
-
-The [existing AppSec implementation](REFERENCE-IMPLEMENTATION.en.md) is documented separately.
+These are planned applications of MatrixBound. [Existing AppSec reference](REFERENCE-IMPLEMENTATION.en.md).

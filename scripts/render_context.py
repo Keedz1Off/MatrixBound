@@ -45,8 +45,11 @@ def render() -> dict[str,str]:
            'runtime_in_this_repo':project['teaching_example'], 'graph_view':project.get('graph_view',{}),
            'linked_project_modes':{c['repo']:c['ci'] for c in cases},
            'infrastructure':project['infrastructure'], 'practice':project['practice'],
+           'workflow_areas':project.get('workflow_areas',[]), 'navigation_updated':project.get('navigation_updated'),
            'agent_boundary_library':project['stopped_work']['agent_boundary_library'],
            'actions_url':'https://github.com/Keedz1Off/MatrixBound/actions/workflows/checks.yml'}
+    areas_en='\n'.join('- **'+a['name']+'**: '+a['summary']+' [Workflow]('+a['guide']+').' for a in project['workflow_areas'])
+    areas_ru='\n'.join('- **'+a['name']+'**: '+a['summary_ru']+' [Пайплайн]('+a['guide'].replace('AREAS.en.md','AREAS.md')+').' for a in project['workflow_areas'])
     ai=f'''# AI context: MatrixBound
 
 Reviewed snapshot: **{project['reviewed_date']}**. This file is a handoff, not a live status feed.
@@ -66,13 +69,19 @@ MatrixBound is Stefan Somin / Keedz1Off's documented workflow: inspect relevant 
 
 AI helps with source analysis and scenario proposals. An oracle evaluates actual observations. Do not equate an LLM's claim of safety with a measured absence of side effects.
 
+## Method applications
+
+Navigation updated: {project["navigation_updated"]}. Cloud and Azure are documented adaptations, not implemented cloud labs.
+
+{areas_en}
+
 ## Current implementation
 
 - This repository has an executable fictional burger example with {project['teaching_example']['unit_tests']} unit tests. It uses no LLM/API key. The committed snapshot identifies the resolver's source hash; CI writes fresh observations and the run's source commit as artifacts.
 - The catalog links {len(cases)} public case studies. Most verify retained historical evidence. The LangGraph integration also includes separate local runtime suites.
 - The private FastAPI reference has a documented change-review gate and runtime scenarios. Its prior documented counts are not new execution results from this repository.
 - Infrastructure Lab was cleared on 2026-12-06. The private repository contains only a README placeholder, with no graph or implemented exercises. Infrastructure / DevSecOps remains a future practice area.
-- Programming Practice is a new scaffold for Stefan's own implementation exercises.
+- Programming Practice is a new scaffold for Stefan's own Python security tests.
 - The proposed `agent_boundary` library was stopped before implementation. Stefan wants to write it himself with explanations and small exercises. Do not silently implement it as a side task.
 
 ## Evidence distinctions
@@ -102,7 +111,7 @@ The new docs, teaching example and visual assets were made with AI assistance. K
     ai_en=ai_en.replace('`docs/START-RU.md` and', '`docs/START-RU.md` (Russian) and')
     ai_en=ai_en.replace('`docs/READING-GUIDE.md`:','`docs/READING-GUIDE.md` (Russian):')
     ai_ru=(ROOT/'templates/AI_CONTEXT.ru.md.in').read_text(encoding='utf-8').format(
-        reviewed_date=project['reviewed_date'],unit_tests=project['teaching_example']['unit_tests'],case_count=len(cases))
+        reviewed_date=project['reviewed_date'],unit_tests=project['teaching_example']['unit_tests'],case_count=len(cases),areas_ru=areas_ru,navigation_updated=project['navigation_updated'])
     return {'docs/CASES.md':'\n'.join(summary),'docs/CASES.en.md':english_cases(project),
             'AI_CONTEXT.md':ai_ru,'AI_CONTEXT.en.md':ai_en,'CURRENT_STATE.json':json.dumps(state,ensure_ascii=False,indent=2)+'\n'}
 

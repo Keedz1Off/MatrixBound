@@ -19,13 +19,22 @@ MatrixBound is Stefan Somin / Keedz1Off's documented workflow: inspect relevant 
 
 AI helps with source analysis and scenario proposals. An oracle evaluates actual observations. Do not equate an LLM's claim of safety with a measured absence of side effects.
 
+## Method applications
+
+Navigation updated: 2026-12-06. Cloud and Azure are documented adaptations, not implemented cloud labs.
+
+- **Programming Practice**: My practice writing Python tests for security rules. [Workflow](docs/AREAS.en.md#programming-practice).
+- **Cloud Security / DevSecOps**: Apply the method to infrastructure configuration, IAM, networks, secrets and delivery checks; implementation is planned. [Workflow](docs/AREAS.en.md#cloud-security-devsecops).
+- **Azure Security**: Apply the method to Azure identities, effective permissions and resource access; implementation is planned. [Workflow](docs/AREAS.en.md#azure-security).
+- **AppSec / AI-agent Security**: Apply the method to APIs, tool permissions, state changes and resource lifecycles; case studies are available. [Workflow](docs/AREAS.en.md#appsec-ai-agent-security).
+
 ## Current implementation
 
 - This repository has an executable fictional burger example with 12 unit tests. It uses no LLM/API key. The committed snapshot identifies the resolver's source hash; CI writes fresh observations and the run's source commit as artifacts.
 - The catalog links 6 public case studies. Most verify retained historical evidence. The LangGraph integration also includes separate local runtime suites.
 - The private FastAPI reference has a documented change-review gate and runtime scenarios. Its prior documented counts are not new execution results from this repository.
 - Infrastructure Lab was cleared on 2026-12-06. The private repository contains only a README placeholder, with no graph or implemented exercises. Infrastructure / DevSecOps remains a future practice area.
-- Programming Practice is a new scaffold for Stefan's own implementation exercises.
+- Programming Practice is a new scaffold for Stefan's own Python security tests.
 - The proposed `agent_boundary` library was stopped before implementation. Stefan wants to write it himself with explanations and small exercises. Do not silently implement it as a side task.
 
 ## Evidence distinctions

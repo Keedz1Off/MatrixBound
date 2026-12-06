@@ -1,11 +1,10 @@
-# Инфраструктура / DevSecOps
+# Cloud Security / DevSecOps — состояние lab
 
-**Русский** · [English](INFRASTRUCTURE.en.md)
+**Русский** · [English](INFRASTRUCTURE.en.md) · [Главная](../README.md)
 
-[Главная](../README.md) · [Как связаны направления](AREAS.md)
+**Work in progress.** В Infrastructure Lab только README-заглушка. Облачной среды и набора тестов с её запуском там пока нет.
 
-**Work in progress.** Материалы Infrastructure Lab убраны 2026-12-06. Закрытый репозиторий содержит только README-заглушку; схем и реализованных упражнений сейчас нет.
+- [Пайплайн Cloud / DevSecOps, включая Network Security](AREAS.md#cloud-security-devsecops)
+- [Пайплайн Azure Security](AREAS.md#azure-security)
 
-Направление остаётся для будущей практики среды выполнения ИИ-агентов: контейнеров, сетей, прав доступа, секретов и ограничений ресурсов.
-
-[Существующая реализация AppSec](REFERENCE-IMPLEMENTATION.md) описана отдельно.
+Это планы применения MatrixBound. [Существующий референс AppSec](REFERENCE-IMPLEMENTATION.md).

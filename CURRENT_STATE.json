@@ -46,8 +46,44 @@
     "repo": "programming-practice",
     "visibility": "public",
     "url": "https://github.com/Keedz1Off/programming-practice",
-    "status": "Exercise scaffold; Stefan has not yet implemented these new exercises."
+    "status": "Exercise scaffold for Stefan's own Python tests; these new exercises are not implemented yet.",
+    "focus": "Writing Python tests for security rules using MatrixBound"
   },
+  "workflow_areas": [
+    {
+      "id": "programming-practice",
+      "name": "Programming Practice",
+      "status": "exercise_scaffold",
+      "summary": "My practice writing Python tests for security rules.",
+      "summary_ru": "Моя практика самостоятельного написания Python-тестов для правил безопасности.",
+      "guide": "docs/AREAS.en.md#programming-practice"
+    },
+    {
+      "id": "cloud-security-devsecops",
+      "name": "Cloud Security / DevSecOps",
+      "status": "planned_adaptation",
+      "summary": "Apply the method to infrastructure configuration, IAM, networks, secrets and delivery checks; implementation is planned.",
+      "summary_ru": "Адаптация метода к конфигурации инфраструктуры, IAM, сетям, секретам и проверкам доставки; реализация запланирована.",
+      "guide": "docs/AREAS.en.md#cloud-security-devsecops"
+    },
+    {
+      "id": "azure-security",
+      "name": "Azure Security",
+      "status": "planned_adaptation",
+      "summary": "Apply the method to Azure identities, effective permissions and resource access; implementation is planned.",
+      "summary_ru": "Адаптация метода к удостоверениям, фактическим правам и доступу к ресурсам Azure; реализация запланирована.",
+      "guide": "docs/AREAS.en.md#azure-security"
+    },
+    {
+      "id": "appsec-ai-agent-security",
+      "name": "AppSec / AI-agent Security",
+      "status": "case_studies_available",
+      "summary": "Apply the method to APIs, tool permissions, state changes and resource lifecycles; case studies are available.",
+      "summary_ru": "Применение метода к API, правам инструментов, изменениям состояния и жизненному циклу ресурсов; кейсы опубликованы.",
+      "guide": "docs/AREAS.en.md#appsec-ai-agent-security"
+    }
+  ],
+  "navigation_updated": "2026-12-06",
   "agent_boundary_library": "Not implemented. Stefan wants to write the library himself with coaching.",
   "actions_url": "https://github.com/Keedz1Off/MatrixBound/actions/workflows/checks.yml"
 }
