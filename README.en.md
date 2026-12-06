@@ -25,15 +25,7 @@ Includes **Network Security**: permitted routes, blocked destinations and worklo
 
 [Adapted workflow](docs/AREAS.en.md#cloud-security-devsecops) · [Lab status](docs/INFRASTRUCTURE.en.md)
 
-## 3. Azure Security
-
-**Planned.** Identity + resource + effective permissions → allowed and denied access tests → actual resource response → regression after changes.
-
-Focus: Azure RBAC, managed identities, Key Vault and network access.
-
-[Adapted workflow](docs/AREAS.en.md#azure-security)
-
-## 4. AppSec / AI-agent Security
+## 3. AppSec / AI-agent Security
 
 Application or tool boundary → authorization / state rule → normal and negative scenarios → response and side effects → regression.
 
@@ -56,6 +48,6 @@ python examples/burger/run_demo.py --output results/burger.json
 python scripts/check_docs.py
 ```
 
-These commands run the fictional burger example and documentation checks. Cloud and Azure implementations are not included.
+These commands run the fictional burger example and documentation checks. The Cloud implementation is not included.
 
 </details>

@@ -71,7 +71,7 @@ AI helps with source analysis and scenario proposals. An oracle evaluates actual
 
 ## Method applications
 
-Navigation updated: {project["navigation_updated"]}. Cloud and Azure are documented adaptations, not implemented cloud labs.
+Navigation updated: {project["navigation_updated"]}. The Cloud adaptation is documented but not implemented as a cloud lab.
 
 {areas_en}
 

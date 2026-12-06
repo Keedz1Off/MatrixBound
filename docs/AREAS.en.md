@@ -28,19 +28,8 @@ A Terraform plan previews changes; it does not apply them. Plan checks and runti
 
 [Lab status](INFRASTRUCTURE.en.md)
 
-<a id="azure-security"></a>
-## 3. Azure Security
-
-**Status:** documented adaptation; implementation planned.
-
-**Workflow:** test identity + Azure resource + effective role assignments → access-rule matrix → allowed and denied API calls → observe actual data access → evidence → repeat after permission or resource changes.
-
-**Key Vault example:** an identity with secret-read permission reads a synthetic secret; an identity with only vault-property read access must not read it. Check the data-plane response and whether it contains the test value.
-
-Azure separates Key Vault control-plane and data-plane permissions. The test must target the operation being protected. [Microsoft documentation](https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide).
-
 <a id="appsec-ai-agent-security"></a>
-## 4. AppSec / AI-agent Security
+## 3. AppSec / AI-agent Security
 
 **Status:** published case studies and a private FastAPI reference.
 
@@ -50,4 +39,4 @@ Azure separates Key Vault control-plane and data-plane permissions. The test mus
 
 [Cases and results](CASES.en.md) · [FastAPI reference](REFERENCE-IMPLEMENTATION.en.md)
 
-Each case states whether its CI runs application code, a synthetic model or checks saved evidence. The Cloud and Azure workflows above describe planned applications, not completed cloud tests.
+Each case states whether its CI runs application code, a synthetic model or checks saved evidence. The Cloud workflow above is a planned application, not a completed cloud test.

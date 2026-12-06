@@ -67,14 +67,6 @@
       "guide": "docs/AREAS.en.md#cloud-security-devsecops"
     },
     {
-      "id": "azure-security",
-      "name": "Azure Security",
-      "status": "planned_adaptation",
-      "summary": "Apply the method to Azure identities, effective permissions and resource access; implementation is planned.",
-      "summary_ru": "Адаптация метода к удостоверениям, фактическим правам и доступу к ресурсам Azure; реализация запланирована.",
-      "guide": "docs/AREAS.en.md#azure-security"
-    },
-    {
       "id": "appsec-ai-agent-security",
       "name": "AppSec / AI-agent Security",
       "status": "case_studies_available",

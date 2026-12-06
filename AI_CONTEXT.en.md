@@ -21,11 +21,10 @@ AI helps with source analysis and scenario proposals. An oracle evaluates actual
 
 ## Method applications
 
-Navigation updated: 2026-12-06. Cloud and Azure are documented adaptations, not implemented cloud labs.
+Navigation updated: 2026-12-06. The Cloud adaptation is documented but not implemented as a cloud lab.
 
 - **Programming Practice**: My practice writing Python tests for security rules. [Workflow](docs/AREAS.en.md#programming-practice).
 - **Cloud Security / DevSecOps**: Apply the method to infrastructure configuration, IAM, networks, secrets and delivery checks; implementation is planned. [Workflow](docs/AREAS.en.md#cloud-security-devsecops).
-- **Azure Security**: Apply the method to Azure identities, effective permissions and resource access; implementation is planned. [Workflow](docs/AREAS.en.md#azure-security).
 - **AppSec / AI-agent Security**: Apply the method to APIs, tool permissions, state changes and resource lifecycles; case studies are available. [Workflow](docs/AREAS.en.md#appsec-ai-agent-security).
 
 ## Current implementation
