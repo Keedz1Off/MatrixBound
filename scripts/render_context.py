@@ -86,7 +86,7 @@ AI helps with source analysis and scenario proposals. An oracle evaluates actual
 
 ## Reading the graphics and files
 
-Green branches are normal scenarios; pink branches are negative scenarios. Colors encode scenario kind, not pass/fail. Dashed / PLANNED branches have no confirmed execution. Outcomes and evidence states are written separately. Sections remain labeled; edges show membership, not runtime calls. Each case's GRAPH.md explains its catalog and planned branches; no new target execution is implied.
+Green branches are normal scenarios; pink branches are negative scenarios. Colors encode scenario kind, not pass/fail. Dashed / PLANNED branches have no confirmed execution. Outcomes and evidence states are written separately. Sections remain labeled; edges show membership, not runtime calls. Each case's GRAPH.md contains the diagram and short legend; details remain in MATRICES.md, Canvas and docs/graph-scenarios.json. No new target execution is implied.
 
 `boundaries.json` indexes rows. A specific matrix describes obligations/scenarios. `SSE` means Server-Sent Events; FastMCP's `SSE.json` documents error-delivery/deadline/recovery checks. Evidence is the supporting measurement or source record. A CI log describes what that particular configured workflow executed.
 

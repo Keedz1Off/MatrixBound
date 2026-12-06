@@ -15,16 +15,14 @@ MatrixBound — задокументированный рабочий проце
 
 ## Куда перейти
 
-| Что хочу понять | Что открыть |
-| --- | --- |
-| Как устроен основной пайплайн | [Метод по шагам](docs/METHOD.md) · [Краткое объяснение](docs/START-RU.md) |
-| Как работает простой исполняемый пример | [Бургер и скрытый ингредиент](docs/BURGER.md) |
-| Как читать графы, границы, SSE и подтверждающие данные | [Руководство по материалам](docs/READING-GUIDE.md) |
-| Какие ошибки действительно обнаружены и каковы ограничения выводов | [Кейсы и результаты](docs/CASES.md) |
-| Как связаны AppSec и безопасность ИИ-агентов | [Области работы](docs/AREAS.md) |
-| Где инфраструктура и DevSecOps | [Учебный план: реализация ещё предстоит](docs/INFRASTRUCTURE.md) |
-| Где код, который Стефан пишет самостоятельно | [Практика программирования](https://github.com/Keedz1Off/programming-practice) |
-| Как продолжить работу с ИИ-помощником | [AI_CONTEXT.md](AI_CONTEXT.md) · [Каталог PROJECTS.json](PROJECTS.json) |
+- [Метод по шагам](docs/METHOD.md) · [Краткое объяснение](docs/START-RU.md)
+- [Бургер и скрытый ингредиент](docs/BURGER.md)
+- [Руководство по материалам](docs/READING-GUIDE.md)
+- [Кейсы и результаты](docs/CASES.md)
+- [Области работы](docs/AREAS.md)
+- [Учебный план: реализация ещё предстоит](docs/INFRASTRUCTURE.md)
+- [Практика программирования](https://github.com/Keedz1Off/programming-practice)
+- [AI_CONTEXT.md](AI_CONTEXT.md) · [Каталог PROJECTS.json](PROJECTS.json)
 
 ## Основной пайплайн
 
@@ -67,9 +65,5 @@ python scripts/check_docs.py
 Автор: [Стефан Сомин / Keedz1Off](https://github.com/Keedz1Off) · [Портфолио](https://github.com/Keedz1Off/AboutMe)
 
 <!-- scenario-graph-guide -->
-## Легенда графов
-
-Зелёный — обычный сценарий; розовый — отрицательный. Цвет обозначает тип сценария, а не результат. Пунктир / ПЛАН — запуск не подтверждён. Результат и вид подтверждения указаны отдельно; ссылки ведут к исходным строкам и evidence.
-
-[Пример и Obsidian-инструкция](docs/READING-GUIDE.md#единая-легенда-наших-графов)
+[Схема и короткая легенда](docs/READING-GUIDE.md)
 <!-- /scenario-graph-guide -->

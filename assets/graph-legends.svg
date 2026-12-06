@@ -1,1 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="470" viewBox="0 0 1240 470" role="img"><title>Rule and scenario kinds</title><rect width="1240" height="470" rx="20" fill="#081321"/><g font-family="Segoe UI,DejaVu Sans,sans-serif" fill="#edf4ff"><text x="35" y="48" font-size="26" font-weight="700">Раздел → правило → сценарии</text><text x="35" y="84" font-size="20">AUTH · Правило: читать запись может только её владелец</text><path d="M205 234L540 158" stroke="#53d9b0" stroke-width="3"/><path d="M205 234L540 305" stroke="#ef83ae" stroke-width="3"/><circle cx="180" cy="234" r="32" fill="none" stroke="#bbccdf" stroke-width="3"/><text x="65" y="300" font-size="20">OWNERSHIP</text><circle cx="540" cy="158" r="11" fill="#53d9b0"/><text x="570" y="154" font-size="23" fill="#53d9b0">Обычный: владелец читает свою запись</text><text x="570" y="187" font-size="19">Ожидаем: данные доступны</text><circle cx="540" cy="305" r="11" fill="#ef83ae"/><text x="570" y="301" font-size="23" fill="#ef83ae">Отрицательный: запрос чужой записи</text><text x="570" y="334" font-size="19">Ожидаем: отказ без утечки данных</text><text x="35" y="400" font-size="22">Результат — отдельная подпись. Розовый не означает найденный баг.</text><text x="35" y="438" font-size="19" fill="#a8bbce">Пунктир / ПЛАН = выполнение не подтверждено. В Canvas карточки можно двигать.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="470" viewBox="0 0 1240 470" role="img" aria-labelledby="title desc">
+  <title id="title">Boundary graph: a rule and its scenarios</title>
+  <desc id="desc">The OWNERSHIP rule connects to a green normal scenario and a pink negative scenario. Scenario colors do not indicate test results.</desc>
+  <rect width="1240" height="470" rx="20" fill="#081321"/>
+  <g font-family="Segoe UI,DejaVu Sans,sans-serif">
+    <text x="38" y="51" fill="#edf4ff" font-size="29" font-weight="700">BOUNDARY GRAPH / RULE → SCENARIOS</text>
+    <text x="38" y="87" fill="#a8bbce" font-size="19">Example: only the owner may read a record</text>
+    <path d="M225 245L570 166" fill="none" stroke="#53d9b0" stroke-opacity=".55" stroke-width="1.5"/>
+    <path d="M225 245L570 310" fill="none" stroke="#ef83ae" stroke-opacity=".55" stroke-width="1.5"/>
+    <circle cx="225" cy="245" r="39" fill="#66c9ef" opacity=".1"/>
+    <circle cx="225" cy="245" r="29" fill="#122539" stroke="#66c9ef" stroke-width="2"/>
+    <circle cx="225" cy="245" r="6" fill="#8ac6de"/>
+    <text x="68" y="311" fill="#edf4ff" font-size="22" font-weight="700">OWNERSHIP</text>
+    <text x="68" y="338" fill="#a8bbce" font-size="17">AUTH / access control</text>
+    <circle cx="570" cy="166" r="15" fill="#53d9b0" opacity=".1"/>
+    <circle cx="570" cy="166" r="6" fill="#53d9b0"/>
+    <text x="600" y="161" fill="#53d9b0" font-size="22" font-weight="600">Normal: read your own record</text>
+    <text x="600" y="191" fill="#a8bbce" font-size="18">Expected: access allowed</text>
+    <circle cx="570" cy="310" r="15" fill="#ef83ae" opacity=".1"/>
+    <circle cx="570" cy="310" r="6" fill="#ef83ae"/>
+    <text x="600" y="305" fill="#ef83ae" font-size="22" font-weight="600">Negative: read another user's record</text>
+    <text x="600" y="335" fill="#a8bbce" font-size="18">Expected: denied, no data disclosed</text>
+    <text x="38" y="403" fill="#edf4ff" font-size="21">Colors identify scenario type. Read the recorded result separately.</text>
+    <text x="38" y="438" fill="#a8bbce" font-size="18">Dashed / PLANNED = execution not confirmed. Lines show membership.</text>
+  </g>
+</svg>

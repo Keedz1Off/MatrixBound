@@ -15,16 +15,14 @@ MatrixBound is Stefan Somin's documented workflow for reviewing application and 
 
 ## Choose where to go
 
-| I want to… | Open |
-| --- | --- |
-| Understand the main pipeline | [The method, step by step](docs/METHOD.en.md) · [По-русски](docs/START-RU.md) |
-| See one simple, executable example | [The burger and the hidden ingredient](docs/BURGER.en.md) |
-| Understand graphs, boundaries, SSE and evidence | [Reading guide](docs/READING-GUIDE.md) |
-| See the actual findings and their limits | [Case studies and results](docs/CASES.en.md) |
-| Understand AppSec and AI-agent security | [How the areas fit together](docs/AREAS.en.md) |
-| Find infrastructure / DevSecOps work | [Learning plan — implementation planned](docs/INFRASTRUCTURE.en.md) |
-| Follow the code Stefan writes himself | [Programming Practice](https://github.com/Keedz1Off/programming-practice) |
-| Continue this work with an AI assistant | [AI_CONTEXT.md](AI_CONTEXT.en.md) · [PROJECTS.json](PROJECTS.json) |
+- [The method, step by step](docs/METHOD.en.md) · [По-русски](docs/START-RU.md)
+- [The burger and the hidden ingredient](docs/BURGER.en.md)
+- [Reading guide](docs/READING-GUIDE.md)
+- [Case studies and results](docs/CASES.en.md)
+- [How the areas fit together](docs/AREAS.en.md)
+- [Learning plan — implementation planned](docs/INFRASTRUCTURE.en.md)
+- [Programming Practice](https://github.com/Keedz1Off/programming-practice)
+- [AI_CONTEXT.md](AI_CONTEXT.en.md) · [PROJECTS.json](PROJECTS.json)
 
 ## The main pipeline
 
@@ -67,9 +65,5 @@ Method version: **0.1**. The underlying ideas include invariant-based testing, t
 By [Stefan Somin / Keedz1Off](https://github.com/Keedz1Off) · [Portfolio](https://github.com/Keedz1Off/AboutMe)
 
 <!-- scenario-graph-guide -->
-## Graph legend
-
-Green branches are normal scenarios; pink branches are negative scenarios. Colors encode scenario kind, not pass/fail. Dashed / PLANNED branches have no confirmed execution. Outcomes and evidence states are written separately. Sections remain labeled; edges show membership, not runtime calls.
-
-[Reading guide and Obsidian instructions](docs/READING-GUIDE.md).
+[Diagram and short legend (Russian)](docs/READING-GUIDE.md)
 <!-- /scenario-graph-guide -->
